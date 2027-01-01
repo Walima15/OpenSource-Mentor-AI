@@ -10,13 +10,15 @@ There are no user accounts and no OSMA-operated service in the default setup. Th
 
 The browser talks only to the Next.js app on your machine. That app proxies `/health` and `/api/v1/*` to the local API (`127.0.0.1`, `localhost`, or the Compose hostname `agent-api`). It is not an open proxy.
 
+The hosted demo is different. It does not run the FastAPI process, does not call Ollama, and does not call GitHub. Sample chat is stored in that browser's `localStorage` only. The sample IDE is read-only.
+
 ## What stays local in guide mode
 
 `OPENAI_API_KEY` is empty by default, so guide mode is the default. Guide mode does not call a language model. Chat text is not sent to Ollama and not sent to a cloud model. Replies are built from the curriculum and project catalog in this repository, plus GitHub tool results when the question needs live issue, file, or pull-request data.
 
 Lessons, quizzes, and setup guides are read from local Python modules (`services/agent-api/app/content/`). Opening a lesson or submitting a quiz does not make a network request.
 
-SQLite stores the conversation id, title, timestamps, role, message text, and a short tool trace (tool name, whether it succeeded, and a summary). It does not store `OPENAI_API_KEY` or `GITHUB_TOKEN`. The default file is `services/agent-api/data/osma.db`. Compose stores it in the `osma-data` volume. There is no account boundary around that file. Keep the API on localhost. See [SECURITY.md](../SECURITY.md).
+SQLite stores the conversation id, title, timestamps, role, message text, and a short tool trace (tool name, whether it succeeded, and a summary). It does not store `OPENAI_API_KEY` or `GITHUB_TOKEN`. The default file is `services/agent-api/data/osma.db`. Compose stores it in the `osma-data` volume at `/data/osma.db`. The file is **unencrypted**. There is no account boundary around it. Anyone who can read the file can read the chats. Delete the file to erase those conversations. Encryption is on the roadmap and is not implemented. Keep the API on localhost. See [SECURITY.md](../SECURITY.md) and [OFFLINE.md](OFFLINE.md).
 
 ## Localhost Ollama
 
@@ -49,4 +51,4 @@ Logs pass through a redaction filter for common token shapes. That filter is a b
 
 ## Other requests that are not chat
 
-`npm install` contacts the npm registry, and `make install` contacts PyPI. `next/font/google` downloads Fraunces and Source Sans 3 at build or dev-compile time and the app then serves those files itself. Those requests do not include chat text, the SQLite database, or your API keys. They happen on a developer machine when dependencies or the web app are built, not when a learner opens a lesson.
+`npm install` contacts the npm registry, and `make install` contacts PyPI. `next/font/google` downloads Fraunces and Source Sans 3 at build or dev-compile time and the app then serves those files itself. The workspace IDE clones catalog repositories from `github.com`. Those requests do not include chat text, the SQLite database, or your API keys. They happen when dependencies are installed, the web app is compiled, or a workspace is cloned. The Monaco editor in this tree loads from the local `monaco-editor` package. A full offline checklist is in [OFFLINE.md](OFFLINE.md).

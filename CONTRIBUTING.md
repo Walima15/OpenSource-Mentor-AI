@@ -40,7 +40,7 @@ That runs `make lint`, `make test`, and `make build`:
 - API lint: `ruff check app tests` in `services/agent-api`
 - API tests: `pytest` in `services/agent-api` (no network, no API key)
 - Web lint: `npm run lint` in `apps/web`
-- Web tests: `npm test` in `apps/web` (proxy allowlist)
+- Web tests: `npm test` in `apps/web` (proxy allowlist, demo API, i18n drafts)
 - Web production build: `npm run build` in `apps/web`
 
 Install first with `make install` so `services/agent-api/.venv` and `apps/web/node_modules` exist. To run one suite:
@@ -54,7 +54,7 @@ cd apps/web && npm run lint
 
 The API tests script the language model and stub GitHub. Do not point tests at a live key or a live token.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs these checks on pushes to `main` and on pull requests targeting `main`. The backend job installs `services/agent-api` and runs `ruff check app tests` and `pytest`. The frontend job runs `npm ci`, `npm run lint`, `npm test`, and `npm run build` in `apps/web`.
+GitHub Actions (`.github/workflows/ci.yml`) runs these checks on pushes to `main` and on pull requests targeting `main`. The backend job installs `services/agent-api` and runs `ruff check app tests` and `pytest`. The frontend job runs `npm ci`, `npm run lint`, `npm test`, `npm run build`, and `npm run build:demo` in `apps/web`.
 
 ## Curriculum changes
 
@@ -62,9 +62,20 @@ Lessons live in Python modules and are checked at import:
 
 | Path id | File |
 | --- | --- |
+| `start-here` | `services/agent-api/app/content/start_here.py` |
 | `bitcoin-fundamentals` | `services/agent-api/app/content/fundamentals.py` |
 | `lightning` | `services/agent-api/app/content/lightning.py` |
 | `contribution-craft` | `services/agent-api/app/content/contribute.py` |
+
+After changing a lesson, refresh the hosted-demo snapshot:
+
+```bash
+make export-demo
+```
+
+Bemba and Nyanja drafts live under `apps/web/src/i18n/`. Keep the draft banner. Do not mark a translation reviewed unless a native speaker has actually reviewed it. See [docs/I18N.md](docs/I18N.md).
+
+The hosted demo is `make web-demo`. It needs no API key and no Ollama. Netlify settings are in `netlify.toml`. Do not put secrets in that file. Offline limits are in [docs/OFFLINE.md](docs/OFFLINE.md).
 
 Path titles and order are `PATHS` in `services/agent-api/app/content/loader.py`. A new path needs an entry there and at least one lesson whose `path_id` matches.
 

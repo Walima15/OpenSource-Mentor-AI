@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { api, IdeProject, WorkspaceInfo } from "@/lib/api";
+import { isDemoMode } from "@/demo/mode";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function WorkspacePage() {
   const router = useRouter();
@@ -13,6 +15,8 @@ export default function WorkspacePage() {
   const [model, setModel] = useState("qwen2.5-coder:1.5b");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const demo = isDemoMode();
+  const { t } = useLocale();
 
   useEffect(() => {
     api<{ projects: IdeProject[]; recommended_model: string }>("api/v1/workspaces/projects")
@@ -44,12 +48,9 @@ export default function WorkspacePage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <p className="text-sm uppercase tracking-[0.18em] text-rust">Local IDE</p>
-      <h1 className="mt-3 font-serif text-5xl tracking-tight">Work in the repository</h1>
-      <p className="mt-4 max-w-2xl text-muted">
-        Pick BDK, rust-bitcoin, Bitcoin Core, or LDK. OSMA clones a shallow copy onto this computer, outside its own
-        source tree, with git hooks turned off. Bitcoin Core is a sparse clone of the source, docs, and functional
-        tests. You can read and edit files here. OSMA will not run the project, commit, push, or open a pull request.
-      </p>
+      <h1 className="mt-3 font-serif text-5xl tracking-tight">{t("workspaceTitle")}</h1>
+      <p className="mt-4 max-w-2xl text-muted">{t("workspaceLead")}</p>
+      {demo ? <p className="mt-3 text-sm text-rust">{t("workspaceSampleNote")}</p> : null}
       <p className="mt-3 max-w-2xl text-sm text-muted">
         Guide mode needs no API key. For a suggested diff, run{" "}
         <code className="whitespace-nowrap">ollama pull {model}</code> and set{" "}
@@ -72,7 +73,7 @@ export default function WorkspacePage() {
               onClick={() => void clone(project.slug)}
               className="mt-4 rounded-full bg-ink px-4 py-2 text-sm text-paper disabled:opacity-50"
             >
-              {busy === project.slug ? "Cloning…" : "Clone locally"}
+              {busy === project.slug ? (demo ? "Opening…" : "Cloning…") : demo ? t("workspaceSample") : t("workspaceClone")}
             </button>
           </li>
         ))}

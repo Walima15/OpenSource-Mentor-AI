@@ -17,16 +17,17 @@ PROJECTS: list[dict] = [
         "summary": "The full-node implementation that validates the Bitcoin chain, relays transactions, and ships a wallet and RPC server.",
         "tags": ["consensus", "p2p", "mempool", "wallet", "full node"],
         "aliases": ["bitcoin core", "bitcoind", "bitcoin/bitcoin", "core"],
-        "issue_labels": ["good first issue"],
+        "issue_labels": ["good first issue", "help wanted"],
         "docs": [
             {"title": "Repository", "url": "https://github.com/bitcoin/bitcoin"},
             {"title": "Contributing", "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"},
             {"title": "Unix build", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/build-unix.md"},
             {"title": "Developer notes", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md"},
             {"title": "PR Review Club", "url": "https://bitcoincore.reviews"},
+            {"title": "AI policy", "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/AI_POLICY.md"},
         ],
         "prerequisites": [
-            "A C++ toolchain, CMake, pkg-config, Python 3, and the libraries listed in doc/build-unix.md (Boost, libevent, SQLite are the usual baseline).",
+            "A C++ toolchain, CMake, Python 3, and the libraries listed in doc/build-unix.md (Boost is required; SQLite is required for the wallet).",
             "Git, and a way to sign commits if you will touch code (GPG or SSH signing).",
         ],
         "setup_steps": [
@@ -43,7 +44,8 @@ PROJECTS: list[dict] = [
         ],
         "contributing": [
             "Read CONTRIBUTING.md and doc/developer-notes.md before opening a pull request.",
-            "Review is the scarce resource. PR Review Club and reviewing an existing pull request are the best on-ramp. Do not start with consensus changes.",
+            "Review is the scarce resource. PR Review Club and reviewing an existing pull request are the best on-ramp. The good first issue label was removed from bitcoin/bitcoin; do not wait for it. Do not start with consensus changes.",
+            "Read doc/AI_POLICY.md. You must understand and explain your own change. Do not paste AI replies to reviewers.",
             "Prefer a rebase workflow. No merge commits. Prefix commit subjects with the subsystem (wallet:, rpc:, net:, test:, doc:).",
             "Discuss non-trivial ideas on the issue, in #bitcoin-core-dev on Libera.Chat, or on the bitcoin-dev mailing list before writing a large patch.",
             "ACK means you reviewed that commit. Concept ACK is not a code review.",

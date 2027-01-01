@@ -1,62 +1,45 @@
-# OSMA
+# OSMA — Open Source Mentor AI
 
-OSMA (Open Source Mentor AI) is a local-first mentor for people who want to contribute to Bitcoin open-source projects. It runs on your machine. Guide mode is the default: with an empty `OPENAI_API_KEY`, the curriculum, project guides, and GitHub tools work and no language model is called.
+OSMA is a local-first mentor for developers who want to contribute to Bitcoin and Lightning open source. The mission is practical: help African developers, starting in Zambia, learn the protocol, build the software, and review a patch without handing their study notes to a hosted model.
 
-A conversational mentor is optional. The default endpoint is local Ollama (`llama3.2` at `http://127.0.0.1:11434/v1`). Cloud OpenAI (`https://api.openai.com/v1`) works only if you set that base URL, a cloud model name, and a real key yourself.
+The app runs on your machine. Guide mode is the default. With an empty `OPENAI_API_KEY`, the curriculum, project guides, and GitHub tools work, and no language model is called. A conversational mentor is optional. The default endpoint is local Ollama (`llama3.2` at `http://127.0.0.1:11434/v1`).
 
-OSMA teaches the protocol and the review culture, then helps you set up a repository, find a first issue, plan a change, and review a pull request. It does not open pull requests for you, and it will not ACK code you have not read.
+OSMA does not open pull requests, and it will not ACK code you have not read.
 
-## What you can ask
+Maintainer: Mwila Alfred Walima, Lusaka, Zambia. Licence: [MIT](LICENSE).
 
-- Explain a concept: UTXOs, transactions, scripts, blocks, consensus, the peer-to-peer network, the mempool, BIPs, Lightning, ACK/NACK, signed commits, mailing lists, IRC.
-- Walk a learning path. Each lesson has a quiz. Answers stay hidden until you submit.
-- Show a setup guide for Bitcoin Core, libsecp256k1, rust-bitcoin, rust-miniscript, BDK, LDK, LND, Core Lightning, BTCPay Server, or the Lightning BOLTs.
-- Fetch open good-first-issue style tickets from GitHub.
-- Explain a repository or a file.
-- Plan a contribution from a goal or an issue number.
-- Review a pull request URL or a diff, using project review conventions. OSMA will not say ACK for you.
+## Who it is for
 
-With a non-empty `OPENAI_API_KEY`, a tool-calling model writes the reply. The default server is Ollama on loopback. Set `OPENAI_BASE_URL=https://api.openai.com/v1` and a cloud model only if you want that traffic to leave the machine. Without a key, **guide mode** still calls the same tools and assembles the answer from the curriculum and GitHub. That is enough to learn and to try the app. Details of what stays local are in [docs/PRIVACY.md](docs/PRIVACY.md).
+Developers who can already program and want a first honest path into Bitcoin Core, Lightning implementations, and the libraries around them. The [Start here](apps/web) path is written for that first month of work: basics, a real build, how to find work, a first pull request, LND or LDK, and review.
 
-## Roadmap
+This README does not claim users, pilots, partners, or adoption numbers. See [Adoption](#adoption).
 
-v0.1.0 is prepared and not tagged. There is no telemetry, so this README does not report installs, learners, or pull requests. Numbers in the table are **targets**. The milestone plan, including what is already in the tree, is in [docs/ROADMAP.md](docs/ROADMAP.md). Release notes are in [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
+## Features
 
-### In the v0.1.0 candidate
+- **Start here path.** Six lessons with exercises and links to official docs: Bitcoin basics for developers; building Bitcoin Core; finding good first issues; a first Bitcoin Core pull request; a first LND or LDK contribution; reviewing pull requests.
+- **Existing curriculum.** Bitcoin fundamentals, Lightning, and contribution craft, each lesson ending in a quiz graded locally.
+- **Project guides.** Bitcoin Core, libsecp256k1, rust-bitcoin, rust-miniscript, BDK, LDK, LND, Core Lightning, BTCPay Server, and the Lightning BOLTs.
+- **Guide mode.** Phrase-routed answers from the local notes and tools. No model is called.
+- **Optional local model.** Ollama on loopback. Cloud OpenAI is a separate opt-in.
+- **Workspace IDE.** Shallow clones of BDK, rust-bitcoin, Bitcoin Core, and LDK, outside this source tree. No terminal, commit, push, or pull request.
+- **Hosted demo.** Guide mode, sample lessons, and a labelled read-only sample IDE, with no Ollama and no backend. See [Hosted demo](#hosted-demo).
+- **Languages.** English UI and curriculum. Bemba and Nyanja scaffolding for key UI and the Start here path, marked in the UI and in the files as a draft pending native-speaker review.
 
-- Guide mode when `OPENAI_API_KEY` is empty, with local Ollama as the default endpoint if you later opt into a model
-- Three English paths (Bitcoin fundamentals, Lightning, contribution craft) and quizzes graded on the local API
-- Setup and review notes for ten Bitcoin and Lightning projects
-- GitHub lookups for issues, files, and pull requests. OSMA does not open pull requests
-- `make start` and `make up`, plus GitHub Actions for the API and the web app
+## Local-first and private use
 
-### Targets after v0.1.0
+In the default local install:
 
-| Target | What “done” means |
-| --- | --- |
-| Developers onboarded | **Target:** 40 people finish one learning path in a pilot. No pilot has been run. |
-| Pull requests mentored | **Target:** 15 pull requests that learners open themselves on Bitcoin or freedom-tech repositories. OSMA will not open them. |
-| Local installs | **Target:** 100 installs that people choose to report. The app will not count them. |
-| Languages | **Target:** English plus 3 languages reviewed by native speakers, including African languages. v0.1.0 is English only. |
+- No account and no OSMA telemetry.
+- Guide mode does not call Ollama and does not call a cloud model.
+- Lessons and quizzes are read and graded on the machine.
+- Conversations stay in a local SQLite file.
+- `OPENAI_API_KEY` and `GITHUB_TOKEN` stay in the environment. They are not stored in SQLite.
 
-## Architecture
+What never leaves the machine in guide mode: chat text, quiz answers, and the local database. Public GitHub lookups still leave the machine when you ask about an issue, file, or pull request. Details: [docs/PRIVACY.md](docs/PRIVACY.md).
 
-```
-Browser
-  └─ Next.js (apps/web)          chat, curriculum, project pages
-       └─ same-origin proxy      only /health and /api/v1/*
-            └─ FastAPI (services/agent-api)
-                 ├─ mentor loop  OpenAI-compatible /chat/completions
-                 │               default: local Ollama, unused until a key is set
-                 ├─ tools        curriculum, projects, GitHub, review
-                 └─ SQLite       conversations only
-```
+If you set a non-empty key and leave the base URL on `http://127.0.0.1:11434/v1`, the prompt goes to Ollama on this computer. Cloud OpenAI is used only if you set that base URL, a cloud model name, and a real key yourself.
 
-`OPENAI_API_KEY` and `GITHUB_TOKEN` stay in the environment. They are not stored in SQLite, not written into tool results, and there is no job queue that could hold them. Logs pass through a redaction filter. When a key is set, it is sent as a bearer header to `OPENAI_BASE_URL`. When a GitHub token is set, it is sent as a bearer header to `api.github.com`. Public GitHub lookups are outbound even with no token. See [docs/PRIVACY.md](docs/PRIVACY.md).
-
-The web proxy only forwards to `localhost`, `127.0.0.1`, or the Compose hostname `agent-api`. Redirects from GitHub and from the LLM endpoint are not followed.
-
-## Run locally without Docker
+## Quick setup
 
 Requirements: Python 3.11+, Node.js 22, and git. Ollama is optional.
 
@@ -64,55 +47,48 @@ Requirements: Python 3.11+, Node.js 22, and git. Ollama is optional.
 make start
 ```
 
-`make start` is the one-command local startup. It copies `.env.example` to `.env` when `.env` is missing, installs dependencies when they are missing, and starts the API and the web app. Guide mode works with the empty `OPENAI_API_KEY` from `.env.example`. Nothing else is required to use the curriculum and the tools.
+`make start` copies `.env.example` to `.env` when `.env` is missing, installs dependencies when they are missing, and starts the API and the web app.
 
 - Web: http://127.0.0.1:3000
-- API: http://127.0.0.1:8000 (interactive docs at http://127.0.0.1:8000/docs)
+- API: http://127.0.0.1:8000 (docs at http://127.0.0.1:8000/docs)
 
-Ctrl-C stops both processes. `make setup` installs without starting. `make dev` starts both when dependencies are already installed. `make api-dev` and `make web-dev` run one process each.
-
-The API reads `.env` from the repository root.
-
-For a local conversational model, install Ollama and pull the default model, then set a placeholder key and run `make start` again:
+Leave `OPENAI_API_KEY` empty for guide mode. For a local model:
 
 ```bash
 ollama pull llama3.2
 # In .env, set OPENAI_API_KEY to any non-empty placeholder.
-# OPENAI_BASE_URL and OPENAI_MODEL already default to
-# http://127.0.0.1:11434/v1 and llama3.2.
 ```
 
-Ollama does not check the key. OSMA treats any non-empty key as "call the model" and an empty key as guide mode. `make start` runs on the host, so `127.0.0.1:11434` is Ollama on this computer.
+Docker: `make up`. Checks: `make check`.
 
-Cloud OpenAI is opt-in. In `.env`, set `OPENAI_BASE_URL=https://api.openai.com/v1`, set `OPENAI_MODEL` to a cloud model such as `gpt-4o-mini`, and set `OPENAI_API_KEY` to a real key. Leave `GITHUB_TOKEN` empty unless you want a higher GitHub API rate limit. Do not commit `.env`.
+The hosted demo UI, with no API: `make web-demo` then open http://127.0.0.1:3000.
 
-Check the install:
+## Offline setup
 
-```bash
-make check
-```
+The first install needs the network: clone this repository, install Python and npm packages, and compile the web app (Google Fonts are downloaded at that compile and then served locally). Pulling Ollama models, cloning Bitcoin repositories into the IDE, live GitHub lookups, and later updates also need the network.
 
-## Workspace
+After that, guide mode, the curriculum, quizzes, and an already-built web app work offline. The local conversation database is **unencrypted** SQLite at `services/agent-api/data/osma.db` (Compose: `/data/osma.db` in the `osma-data` volume). Delete that file to erase local chats. Encryption is on the roadmap and is not implemented.
 
-`/workspace` is a local IDE for BDK, rust-bitcoin, Bitcoin Core, and LDK. Choose one and OSMA runs a shallow `git clone` into `~/.osma/workspaces` (or `OSMA_WORKSPACE_ROOT`), which is outside this source tree. The clone sets `core.hooksPath` to `/dev/null`, so repository hooks do not run. Bitcoin Core is also a blobless sparse clone of `src`, `doc`, `test/functional`, `ci`, and `.github`. The depends tree and the rest of the history stay out, because a full tree is large and slow. The page shows the file tree, an editor, that project's contributing notes, build and test commands as text, and its review checklist. Project and lesson pages are linked when OSMA has them.
+The full list of network calls, including GitHub, optional Ollama or cloud models, fonts, and how to pre-download for an offline machine, is in [docs/OFFLINE.md](docs/OFFLINE.md).
 
-Guide mode still needs no API key. Ask it to explain the open file, or search the clone. It will not change a file by itself.
+## Hosted demo
 
-A suggested edit needs a local model. Ollama ignores the key, so any non-empty `OPENAI_API_KEY` turns the model on. For the IDE, a small open code model is a better fit than the default chat model:
+The demo is a Next.js build of `apps/web` with `NEXT_PUBLIC_OSMA_DEMO=true`. It serves the curriculum snapshot in `apps/web/src/demo/content.json`, answers in guide mode from those notes, and opens a **sample, read-only** IDE. It does not clone GitHub, call Ollama, or need the FastAPI process.
 
-```bash
-ollama pull qwen2.5-coder:1.5b
-```
+This repository is ready to deploy on Netlify's free tier. It is not deployed from this change. After the owner approves, use:
 
-Set `OPENAI_MODEL=qwen2.5-coder:1.5b` in `.env` and leave `OPENAI_BASE_URL` on `http://127.0.0.1:11434/v1`. `qwen2.5-coder:3b` is the same family if the machine has the memory. The model may propose a diff. Nothing is written until you accept it, and the write stays in that local file.
+| Setting | Value |
+| --- | --- |
+| Base directory | `apps/web` |
+| Build command | `npm ci && npm run build:demo` |
+| Publish directory | `.next` |
+| Node version | `22` |
 
-There is no terminal. OSMA does not run tests, `git commit`, `git push`, or open a pull request. A 1.5B or 3B code model only receives a short file excerpt (4,000 characters for Bitcoin Core, 6,000 for LDK) and a few recent chat turns, so the contributing rules are not pushed out of the prompt. The editor itself can still show a longer file.
+[`netlify.toml`](netlify.toml) already sets those values, plus `NEXT_PUBLIC_OSMA_DEMO=true`. No secrets are required.
 
-`make start` is the path that has git on the host. Compose installs git in the API image and stores clones in the `osma-workspaces` volume.
+## Screenshots
 
-## Walkthrough
-
-These frames are guide mode on a local machine: empty `OPENAI_API_KEY`, no cloud model. The curriculum and the project page do not need a key. The mentor reply is assembled from the local notes.
+Guide-mode frames from the local app, and demo frames from the hosted-demo UI:
 
 ![OSMA home page](docs/assets/home.png)
 
@@ -124,73 +100,118 @@ These frames are guide mode on a local machine: empty `OPENAI_API_KEY`, no cloud
 
 ![Guide mode answer for UTXOs](docs/assets/guide-mode-utxo.png)
 
-`make check` runs API lint (`ruff check app tests`), API tests (`pytest`), web lint, web tests, and the web production build. GitHub Actions runs the same checks on pushes to `main` and on pull requests targeting `main`.
+Demo captures live in [`docs/screenshots/`](docs/screenshots/):
 
-## Run with Docker
+![Hosted demo home](docs/screenshots/01-home.png)
 
-Requirements: Docker with Compose v2.
+![Start here path](docs/screenshots/02-start-here.png)
 
-```bash
-make up
+![Bitcoin Core build lesson](docs/screenshots/03-build-lesson.png)
+
+![Guide mode in the hosted demo](docs/screenshots/04-guide-mode.png)
+
+![Sample read-only IDE](docs/screenshots/05-sample-ide.png)
+
+![Bemba draft pending native-speaker review](docs/screenshots/06-bemba-draft.png)
+
+## Start here
+
+Open `/learn/start-here` in the app. The six lessons are:
+
+1. Bitcoin basics for developers
+2. Setting up and building Bitcoin Core
+3. Finding good first issues
+4. Making a first Bitcoin Core pull request
+5. Making a first LND or LDK contribution
+6. Reviewing pull requests
+
+Each lesson cites upstream docs. When a command and the repository disagree, follow the repository.
+
+## Roadmap
+
+Numbers below are **targets**, not results. The app does not send telemetry. The longer plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+| Milestone | Done when |
+| --- | --- |
+| Start here path | The six lessons, exercises, and source links are in the tree and covered by tests. |
+| Hosted demo | A Netlify build of the demo works with no Ollama and no backend. |
+| Language drafts | English plus Bemba and Nyanja drafts for key UI and Start here, labelled pending native-speaker review. |
+| Reviewed languages | **Target:** native-speaker review recorded in the repository for each shipped language. |
+| v0.2.0 | Next release after the published `v0.1.0` tag. Notes are in `docs/releases/v0.2.0.md`. The tag is not created in this change. |
+| Pilots | **Target:** cohorts only after a host agrees. None has been run. |
+| First upstream pull requests | **Target:** learners open their own pull requests. OSMA will not open them. |
+
+## Adoption
+
+This section is intentionally empty. OSMA does not phone home. Installs, lesson completions, and pull requests will be listed here only when people choose to report them.
+
+| Measure | Reported |
+| --- | --- |
+| Local installs | — |
+| Learners who finished Start here | — |
+| Upstream pull requests learners opened | — |
+| Native-speaker language reviews | — |
+
+## Architecture
+
+```
+Browser
+  └─ Next.js (apps/web)          chat, curriculum, project pages, demo bundle
+       └─ same-origin proxy      only /health and /api/v1/*  (local install)
+            └─ FastAPI (services/agent-api)
+                 ├─ mentor loop  OpenAI-compatible /chat/completions
+                 ├─ tools        curriculum, projects, GitHub, review
+                 └─ SQLite       conversations only
 ```
 
-`make up` is the one-command Compose startup. It copies `.env.example` to `.env` when `.env` is missing, then runs `docker compose up --build`. The site is http://127.0.0.1:3000 and the API is http://127.0.0.1:8000. Ports are bound to loopback. SQLite lives in the `osma-data` volume. With an empty key, the container stays in guide mode and does not call a model.
+The hosted demo skips the proxy and the API. The browser reads the bundled snapshot.
 
-Compose's default `OPENAI_BASE_URL` is `http://127.0.0.1:11434/v1`. Inside the API container that address is the container itself, not Ollama on the host. Leave the key empty for guide mode.
+## Workspace
 
-To use Ollama on the host from Compose, install Ollama, run `ollama pull llama3.2`, and set these in `.env` before `make up`:
+`/workspace` is a local IDE for BDK, rust-bitcoin, Bitcoin Core, and LDK. Choose one and OSMA runs a shallow `git clone` into `~/.osma/workspaces`. The hosted demo opens sample files instead and refuses writes.
 
-```bash
-OPENAI_API_KEY=ollama
-OPENAI_BASE_URL=http://host.docker.internal:11434/v1
-```
-
-The key can be any non-empty placeholder. Ollama does not check it. Compose maps `host.docker.internal` to the host. `OPENAI_MODEL` already defaults to `llama3.2`. `make start` remains the path that talks to Ollama at `127.0.0.1:11434` without Docker.
-
-To opt into cloud OpenAI from Compose, set `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` in `.env` as above.
-
-```bash
-make down
-```
+Guide mode still needs no API key. A suggested edit needs a local model. Nothing is written until you accept it. There is no terminal.
 
 ## Configuration
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENAI_API_KEY` | Bearer token for the chat API. Empty enables guide mode and no model is called. Any non-empty value calls `OPENAI_BASE_URL`. Ollama ignores the value. |
-| `OPENAI_BASE_URL` | OpenAI-compatible base. Default `http://127.0.0.1:11434/v1` (Ollama). `http://` is allowed only for localhost. Cloud OpenAI is opt-in: `https://api.openai.com/v1`. |
-| `OPENAI_MODEL` | Model name sent as `model`. Default `llama3.2`. Set a cloud model name only when you opt into a cloud base URL. |
-| `GITHUB_TOKEN` | Optional. Env only. Public read is enough. Without it, GitHub's anonymous rate limit applies. Lookups are still outbound. |
-| `DATABASE_URL` | Default SQLite file `sqlite:///./data/osma.db` under `services/agent-api`. |
-| `AGENT_API_URL` | Where the Next.js server proxies. Default `http://127.0.0.1:8000`. |
+| `OPENAI_API_KEY` | Empty enables guide mode. Any non-empty value calls `OPENAI_BASE_URL`. |
+| `OPENAI_BASE_URL` | Default `http://127.0.0.1:11434/v1` (Ollama). |
+| `OPENAI_MODEL` | Default `llama3.2`. |
+| `GITHUB_TOKEN` | Optional. Public GitHub lookups still leave the machine without it. |
+| `NEXT_PUBLIC_OSMA_DEMO` | `true` turns on the hosted demo bundle. |
 
-There is one env example file: `.env.example`. Do not commit `.env`.
+Do not commit `.env`.
 
 ## Tests
 
-API tests live in `services/agent-api/tests`. They cover the curriculum, project guides, GitHub tools (with a fake client and a mock HTTP transport), the tool-calling loop, guide mode, validation, settings defaults, and the chat rate limit. The LLM is scripted in tests, so no key is required. The test process pins its own base URL so the suite does not dial a local daemon. Product defaults are asserted with those variables unset.
+```bash
+make check
+```
 
-The web package tests the proxy allowlist (`npm test` in `apps/web`).
+API tests cover the curriculum, including Start here, project guides, GitHub tools, guide mode, and the demo snapshot. Web tests cover the proxy allowlist, the demo API, and the i18n drafts.
 
 ## Limitations
 
-- No accounts. Anyone who can open the port can read the conversations in that SQLite file. Keep it on localhost. See [SECURITY.md](SECURITY.md).
-- Guide mode routes by phrases and then calls tools. It is not a free-form tutor. A non-empty key, pointed at Ollama by default, enables that.
-- OSMA does not fork repositories, push commits, or open pull requests.
-- Setup steps are a map, not a mirror of upstream docs. When they disagree, follow the repository.
-- Good-first-issue search depends on the labels projects actually use. Bitcoin Core often has few of them. Reviewing an existing pull request is the better first contribution, and the mentor says so.
-- Rate limits are in-memory and per process.
-- The web proxy will not forward to an arbitrary host. Local and Compose hostnames only.
-- From inside Docker Compose, `127.0.0.1:11434` is not Ollama on the host. Set `OPENAI_BASE_URL=http://host.docker.internal:11434/v1` to use host Ollama, or use `make start`.
+- No accounts. Keep the local API on localhost. See [SECURITY.md](SECURITY.md).
+- Guide mode is not a free-form tutor.
+- OSMA does not fork, push, or open pull requests.
+- Setup steps are a map. Follow the upstream repository when they disagree.
+- Bitcoin Core removed its `good first issue` label. Review is the recommended first contribution there.
+- Bemba and Nyanja strings are drafts pending native-speaker review.
+- The hosted demo is sample content, not a live mentor service.
 
 ## Project docs
 
-- [Roadmap](docs/ROADMAP.md) — shipped scope and labelled targets
-- [Changelog](CHANGELOG.md) — v0.1.0 notes, tag not created
-- [v0.1.0 release notes](docs/releases/v0.1.0.md)
-- [Contributing](CONTRIBUTING.md) — local setup, tests, and how to propose curriculum or catalog changes
-- [Security](SECURITY.md) — private vulnerability reports, no accounts, localhost database and API
-- [Privacy](docs/PRIVACY.md) — what stays on the machine, and what leaves if you opt in
+- [Roadmap](docs/ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Privacy](docs/PRIVACY.md)
+- [Offline setup](docs/OFFLINE.md)
+- [Languages](docs/I18N.md)
+- [v0.2.0 release notes](docs/releases/v0.2.0.md)
 - [License](LICENSE) — MIT, Copyright (c) 2026 Mwila Alfred Walima
 
 ## License

@@ -94,8 +94,8 @@ IDE_PROFILES: dict[str, IdeProfile] = {
         clone_note=_CORE_NOTE,
         context_note=_CORE_CONTEXT,
         issue_hint=(
-            "Bitcoin Core often has few good first issues. Look for that label on "
-            "https://github.com/bitcoin/bitcoin/labels/good%20first%20issue. "
+            "Bitcoin Core removed the good first issue label. "
+            "Read https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md. "
             "Reviewing an existing pull request is the better first contribution. "
             "Do not start with consensus changes."
         ),
