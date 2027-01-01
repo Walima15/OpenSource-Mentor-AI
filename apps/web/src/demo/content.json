@@ -1,0 +1,3396 @@
+{
+  "paths": [
+    {
+      "id": "start-here",
+      "title": "Start here",
+      "summary": "Bitcoin basics, building Bitcoin Core, finding work, a first pull request, Lightning, and review.",
+      "audience": "Developers, including those in Africa starting from Zambia, who want a first path into Bitcoin and Lightning open source.",
+      "order": 0,
+      "lessons": [
+        {
+          "id": "start-bitcoin-basics",
+          "title": "Bitcoin basics for developers",
+          "summary": "The pieces a contributor must be able to name before touching a Bitcoin codebase.",
+          "order": 1
+        },
+        {
+          "id": "start-build-bitcoin-core",
+          "title": "Setting up and building Bitcoin Core",
+          "summary": "Clone, install the documented Unix dependencies, build with CMake, and run the tests.",
+          "order": 2
+        },
+        {
+          "id": "start-good-first-issues",
+          "title": "Finding good first issues",
+          "summary": "How to look for beginner work without trusting a stale label, and why review often comes first.",
+          "order": 3
+        },
+        {
+          "id": "start-bitcoin-core-pr",
+          "title": "Making a first Bitcoin Core pull request",
+          "summary": "Fork, focused commits, tests, docs, and the review etiquette Bitcoin Core actually uses.",
+          "order": 4
+        },
+        {
+          "id": "start-lightning-contribution",
+          "title": "Making a first LND or LDK contribution",
+          "summary": "Build LND or LDK from the official docs, start with review, and keep protocol changes tied to the BOLTs.",
+          "order": 5
+        },
+        {
+          "id": "start-reviewing-prs",
+          "title": "Reviewing pull requests",
+          "summary": "How to review a Bitcoin or Lightning pull request without pretending you ran tests you skipped.",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-fundamentals",
+      "title": "Bitcoin fundamentals",
+      "summary": "UTXOs, transactions, scripts, blocks, consensus, the peer-to-peer network, the mempool, and BIPs.",
+      "audience": "Developers who can program and have not yet worked inside a Bitcoin codebase.",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "utxos",
+          "title": "UTXOs",
+          "summary": "Bitcoin tracks coins as unspent transaction outputs, not as account balances.",
+          "order": 1
+        },
+        {
+          "id": "transactions",
+          "title": "Transactions",
+          "summary": "The structure of a Bitcoin transaction, txids, and witness data.",
+          "order": 2
+        },
+        {
+          "id": "scripts",
+          "title": "Scripts and addresses",
+          "summary": "Locking scripts, common output types, and why Taproot exists.",
+          "order": 3
+        },
+        {
+          "id": "blocks",
+          "title": "Blocks and proof of work",
+          "summary": "What a block commits to, and how difficulty retargets.",
+          "order": 4
+        },
+        {
+          "id": "consensus",
+          "title": "Consensus rules",
+          "summary": "What every full node enforces, and why soft forks are slow on purpose.",
+          "order": 5
+        },
+        {
+          "id": "p2p",
+          "title": "The peer-to-peer network",
+          "summary": "How nodes find each other and trade blocks and transactions.",
+          "order": 6
+        },
+        {
+          "id": "mempool",
+          "title": "Mempool and policy",
+          "summary": "Unconfirmed transactions, fees, RBF, and why mempools disagree.",
+          "order": 7
+        },
+        {
+          "id": "bips",
+          "title": "BIPs and how Bitcoin changes",
+          "summary": "What a BIP is for, and what it does not do by itself.",
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "lightning",
+      "title": "Lightning",
+      "summary": "Channels, HTLCs, routing, and how LDK, LND, Core Lightning, and the BOLTs fit together.",
+      "audience": "Contributors heading toward Lightning implementations or the specification.",
+      "order": 2,
+      "lessons": [
+        {
+          "id": "lightning-channels",
+          "title": "Payment channels",
+          "summary": "A Lightning channel is a 2-of-2 Bitcoin contract with an off-chain balance sheet.",
+          "order": 1
+        },
+        {
+          "id": "lightning-network",
+          "title": "Routing, invoices, and trust",
+          "summary": "How a payment crosses several channels, and what Lightning does not promise.",
+          "order": 2
+        },
+        {
+          "id": "lightning-implementations",
+          "title": "Lightning implementations",
+          "summary": "LDK, LND, Core Lightning, and the BOLTs are different layers of one network.",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "contribution-craft",
+      "title": "Contribution craft",
+      "summary": "Project maps, reading code, ACK and NACK, tests, signed commits, pull requests, and where to talk.",
+      "audience": "Anyone about to open or review a pull request on a Bitcoin project.",
+      "order": 3,
+      "lessons": [
+        {
+          "id": "project-maps",
+          "title": "How the projects are organized",
+          "summary": "A map of the Bitcoin open-source landscape OSMA cares about.",
+          "order": 1
+        },
+        {
+          "id": "reading-a-codebase",
+          "title": "Reading a Bitcoin codebase",
+          "summary": "A way to learn a repository without reading it from the first file to the last.",
+          "order": 2
+        },
+        {
+          "id": "review-culture",
+          "title": "Review culture, ACK, and NACK",
+          "summary": "What Bitcoin Core reviewers mean, and why review is the real contribution.",
+          "order": 3
+        },
+        {
+          "id": "testing-and-commits",
+          "title": "Testing and signed commits",
+          "summary": "What to run, how to write a commit, and why signing matters here.",
+          "order": 4
+        },
+        {
+          "id": "pr-etiquette",
+          "title": "Pull request etiquette",
+          "summary": "How to open a change that reviewers can actually review.",
+          "order": 5
+        },
+        {
+          "id": "where-to-talk",
+          "title": "Mailing lists and IRC",
+          "summary": "Where Bitcoin developers actually talk, and how not to show up.",
+          "order": 6
+        },
+        {
+          "id": "planning-a-change",
+          "title": "Planning a change",
+          "summary": "From an issue to a patch you can defend, without skipping the design.",
+          "order": 7
+        },
+        {
+          "id": "reviewing-a-pr",
+          "title": "Reviewing a pull request",
+          "summary": "A repeatable way to review Bitcoin project diffs.",
+          "order": 8
+        }
+      ]
+    }
+  ],
+  "lessons": {
+    "start-bitcoin-basics": {
+      "id": "start-bitcoin-basics",
+      "path_id": "start-here",
+      "title": "Bitcoin basics for developers",
+      "order": 1,
+      "summary": "The pieces a contributor must be able to name before touching a Bitcoin codebase.",
+      "concepts": [
+        "utxo",
+        "transaction",
+        "block",
+        "consensus",
+        "full node"
+      ],
+      "keywords": [
+        "bitcoin basics",
+        "for developers",
+        "start here",
+        "utxo",
+        "full node",
+        "satoshi"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin whitepaper",
+          "url": "https://bitcoin.org/bitcoin.pdf"
+        },
+        {
+          "title": "Bitcoin Developer Guide",
+          "url": "https://developer.bitcoin.org/devguide/"
+        },
+        {
+          "title": "Bitcoin Developer Guide — Transactions",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        },
+        {
+          "title": "Bitcoin Developer Guide — Block Chain",
+          "url": "https://developer.bitcoin.org/devguide/block_chain.html"
+        }
+      ],
+      "body": "You do not need to memorise the whole protocol before you contribute. You do need a working picture of what a full node stores and checks. This lesson is that picture. Later lessons in Bitcoin fundamentals go deeper.\n\n**Coins are UTXOs, not account balances.** A node stores unspent transaction outputs. Each output has a value in satoshis and a locking script. Spending names the previous output by transaction id and index (the outpoint) and supplies the unlocking data. The fee is `sum(inputs) − sum(outputs)`. Wallets hide this behind a balance. Wallet bugs are usually UTXO bugs. Source: [Developer Guide — Transactions](https://developer.bitcoin.org/devguide/transactions.html).\n\n**A transaction is a signed spend, not a bank transfer message.** It lists inputs, outputs, a lock time, and witness data. Nodes check the scripts, the amounts, and that each input is still unspent. If any check fails, the transaction is invalid. Miners do not get to override that.\n\n**Blocks batch transactions and commit to history.** Each block header points at the previous block. Changing an old transaction changes every later hash. Full nodes download blocks, check the proof of work, and apply consensus rules. Source: [Developer Guide — Block Chain](https://developer.bitcoin.org/devguide/block_chain.html).\n\n**Consensus is what every full node must agree on.** Policy (what a node relays) is not the same as consensus (what makes a block valid). Mixing those two in a patch is a common review rejection. Bitcoin Core's [developer notes](https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md) treat consensus code as a high-review area.\n\n**Lightning sits on Bitcoin.** A channel is a 2-of-2 Bitcoin contract. Lightning software still has to create, sign, and watch real Bitcoin transactions. If you later work on LND or LDK, this UTXO model is still the settlement layer. Spec: [BOLTs](https://github.com/lightning/bolts).\n\nWhy this matters if you are contributing from Zambia or elsewhere in Africa: the software that holds savings is only as trustworthy as the people who can read and review it. Running a node and reading one transaction on a block explorer teaches more than a thread of slogans.\n\n### Exercise\n\n1. Read the [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf) sections 2–5 (transactions, timestamp server, proof of work, network). Write five sentences in your own words.\n2. Open any public block explorer and pick one confirmed transaction. Name each input's previous outpoint, each output's value, and the implied fee.\n3. Open the [OSMA UTXO lesson](/learn/bitcoin-fundamentals/utxos) and take the quiz.\n\nDo not paste explorer private data or wallet seeds into OSMA or into a GitHub issue.\n",
+      "quiz": [
+        {
+          "prompt": "What does a Bitcoin full node treat as the spendable coins?",
+          "choices": [
+            "An account balance stored per address by miners",
+            "Unspent transaction outputs identified by outpoint",
+            "The Lightning channel balance only",
+            "A SQL row in the wallet database"
+          ]
+        },
+        {
+          "prompt": "Relay policy and consensus rules are:",
+          "choices": [
+            "The same thing under two names",
+            "Different: policy is what a node forwards; consensus is what makes a block valid",
+            "Only relevant to miners",
+            "Defined by Lightning BOLTs"
+          ]
+        }
+      ]
+    },
+    "start-build-bitcoin-core": {
+      "id": "start-build-bitcoin-core",
+      "path_id": "start-here",
+      "title": "Setting up and building Bitcoin Core",
+      "order": 2,
+      "summary": "Clone, install the documented Unix dependencies, build with CMake, and run the tests.",
+      "concepts": [
+        "bitcoin core",
+        "cmake",
+        "build",
+        "functional tests"
+      ],
+      "keywords": [
+        "build bitcoin core",
+        "cmake",
+        "compile",
+        "setup",
+        "bitcoind",
+        "functional test"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core Unix build notes",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/build-unix.md"
+        },
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Bitcoin Core test README",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/test/README.md"
+        },
+        {
+          "title": "Bitcoin Core dependencies",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/dependencies.md"
+        }
+      ],
+      "body": "If you cannot build Bitcoin Core, you are not ready to change it. The commands below match [doc/build-unix.md](https://github.com/bitcoin/bitcoin/blob/master/doc/build-unix.md) as published on the `master` branch. That file wins if it has moved on.\n\nYou need git, a C++ toolchain, CMake, Python 3, and Boost. SQLite is required if you want the wallet (the default). The GUI, ZMQ, and IPC are optional.\n\nOn Debian or Ubuntu, the documented required packages plus SQLite are:\n\n```bash\nsudo apt-get update\nsudo apt-get install build-essential cmake python3 libboost-dev libsqlite3-dev\n```\n\nThen clone and build:\n\n```bash\ngit clone https://github.com/bitcoin/bitcoin.git\ncd bitcoin\ncmake -B build\ncmake --build build -j$(nproc)\n```\n\n`cmake -B build -LH` lists the available options. To skip the wallet: `cmake -B build -DENABLE_WALLET=OFF`. The Unix notes recommend at least 1.5 GB of memory while compiling. On a small laptop, build with fewer jobs (`-j2`) or follow the memory notes in that same file.\n\nBinaries land under `build/bin` (`bitcoind`, `bitcoin-cli`, and `bitcoin-qt` if you enabled the GUI).\n\nRun the tests the Unix notes name:\n\n```bash\nctest --test-dir build\n```\n\nThen run one functional test while you learn the harness. The contributing guide tells newcomers to learn the unit, functional, and fuzz tests before sending patches. A typical functional invocation, after a successful build, is:\n\n```bash\nbuild/test/functional/test_runner.py wallet_basic.py\n```\n\nConfirm the exact path in [test/README.md](https://github.com/bitcoin/bitcoin/blob/master/test/README.md) if your tree differs.\n\nOSMA's local workspace can clone a sparse copy of Bitcoin Core for reading. It does not compile the node and it does not run these tests. Build on your own machine.\n\n### Exercise\n\n1. Build Bitcoin Core from a fresh clone using the commands above, or the current `doc/build-unix.md` if the package list changed.\n2. Run `ctest --test-dir build` and save the last 20 lines of output in your notes. Do not paste secrets.\n3. Run one functional test. Write down the command you used and whether it passed.\n4. Open `doc/developer-notes.md` and find the section on coding style. You will need it before a pull request.\n",
+      "quiz": [
+        {
+          "prompt": "The current Unix build entry point in Bitcoin Core is:",
+          "choices": [
+            "./autogen.sh && ./configure && make",
+            "cmake -B build && cmake --build build",
+            "cargo build --release",
+            "go install ./..."
+          ]
+        },
+        {
+          "prompt": "Before opening a Bitcoin Core pull request, CONTRIBUTING.md asks you to:",
+          "choices": [
+            "Skip tests if the change is a comment",
+            "Learn the build system and how to run unit, functional, and fuzz tests",
+            "Open the pull request from the master branch of bitcoin/bitcoin",
+            "Email the patch only to a maintainer"
+          ]
+        }
+      ]
+    },
+    "start-good-first-issues": {
+      "id": "start-good-first-issues",
+      "path_id": "start-here",
+      "title": "Finding good first issues",
+      "order": 3,
+      "summary": "How to look for beginner work without trusting a stale label, and why review often comes first.",
+      "concepts": [
+        "good first issue",
+        "help wanted",
+        "review club",
+        "labels"
+      ],
+      "keywords": [
+        "good first issue",
+        "first issue",
+        "beginner",
+        "help wanted",
+        "where to start",
+        "review club"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Bitcoin Core PR Review Club",
+          "url": "https://bitcoincore.reviews/"
+        },
+        {
+          "title": "Bitcoin Core contribute page",
+          "url": "https://github.com/bitcoin/bitcoin/contribute"
+        },
+        {
+          "title": "LND code contribution guidelines",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md"
+        },
+        {
+          "title": "BDK good first issue label",
+          "url": "https://github.com/bitcoindevkit/bdk/labels/good%20first%20issue"
+        },
+        {
+          "title": "rust-bitcoin good first issue label",
+          "url": "https://github.com/rust-bitcoin/rust-bitcoin/labels/good%20first%20issue"
+        }
+      ],
+      "body": "A \"good first issue\" is a GitHub label some projects use for smaller tasks. It is a hint, not a promise. Labels go stale, get removed, or attract drive-by pull requests. Always read the issue, the contributing guide, and whether someone is already assigned.\n\n**Bitcoin Core.** As of 2026 the `good first issue` label and its issue template were removed from [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin). The [contribute page](https://github.com/bitcoin/bitcoin/contribute) currently lists no good first issues. [CONTRIBUTING.md](https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md) tells newcomers that in-depth reviewing and testing are the bottleneck and the most effective way to start. Join [PR Review Club](https://bitcoincore.reviews/). Search open issues yourself; do not wait for a special label.\n\n**Projects that still use beginner labels** (check the live list; labels change):\n\n- BDK: [good first issue](https://github.com/bitcoindevkit/bdk/labels/good%20first%20issue)\n- rust-bitcoin: [good first issue](https://github.com/rust-bitcoin/rust-bitcoin/labels/good%20first%20issue)\n- LND: [good first issue](https://github.com/lightningnetwork/lnd/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [good first review](https://github.com/lightningnetwork/lnd/pulls?q=is%3Aopen+is%3Apr+label%3A%22good+first+review%22)\n- LDK: [good first issue](https://github.com/lightningdevkit/rust-lightning/labels/good%20first%20issue)\n\n**LND is explicit:** new contributors should start with issue triage and pull-request review. First-time reviewer-friendly pull requests use the `good first review` label. Source: [code contribution guidelines](https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md).\n\nHow to judge an issue before you claim it:\n\n1. Can you reproduce it, or is the requested docs change clear?\n2. Does it touch consensus, wallet funds, or the Lightning channel state machine? If yes, it is not a first issue.\n3. Is someone already assigned or actively commenting?\n4. Can you build the project and run the tests named in the contributing guide?\n5. Can you explain the issue in your own words without an AI summary?\n\nComment on the issue before you start. Say what you plan to do. If the issue is a bug, include how you reproduced it.\n\nOSMA can search public GitHub issues when the local API is running. The hosted demo cannot call GitHub; use the links above.\n\n### Exercise\n\n1. Open the Bitcoin Core [contribute page](https://github.com/bitcoin/bitcoin/contribute) and [CONTRIBUTING.md](https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md). Write down what the project currently recommends as a first contribution.\n2. Open the BDK and rust-bitcoin good-first-issue labels. Pick one issue. Write: the problem, the files you would read first, and why it is or is not a good first issue for you.\n3. Open LND's [good first review](https://github.com/lightningnetwork/lnd/pulls?q=is%3Aopen+is%3Apr+label%3A%22good+first+review%22) list. Bookmark one pull request for the review lesson.\n",
+      "quiz": [
+        {
+          "prompt": "Bitcoin Core's current contributing guide tells newcomers that the most effective way to start is:",
+          "choices": [
+            "Opening a consensus pull request",
+            "In-depth reviewing and testing of existing work",
+            "Rewriting the README in another language without review",
+            "Waiting until a good first issue label appears"
+          ]
+        },
+        {
+          "prompt": "A GitHub 'good first issue' label means:",
+          "choices": [
+            "The change is safe to merge without tests",
+            "A hint that the task may be smaller, which you still have to verify",
+            "That only first-time contributors may comment",
+            "That the issue is assigned to you"
+          ]
+        }
+      ]
+    },
+    "start-bitcoin-core-pr": {
+      "id": "start-bitcoin-core-pr",
+      "path_id": "start-here",
+      "title": "Making a first Bitcoin Core pull request",
+      "order": 4,
+      "summary": "Fork, focused commits, tests, docs, and the review etiquette Bitcoin Core actually uses.",
+      "concepts": [
+        "pull request",
+        "fork",
+        "commit",
+        "ACK",
+        "tests"
+      ],
+      "keywords": [
+        "first pull request",
+        "bitcoin core pr",
+        "fork",
+        "commit message",
+        "etiquette",
+        "signed commit"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Bitcoin Core developer notes",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md"
+        },
+        {
+          "title": "Bitcoin Core AI policy",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/AI_POLICY.md"
+        },
+        {
+          "title": "How to write a Git commit message",
+          "url": "https://cbea.ms/git-commit/"
+        }
+      ],
+      "body": "This lesson follows [Bitcoin Core CONTRIBUTING.md](https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md). GUI-only changes go to [bitcoin-core/gui](https://github.com/bitcoin-core/gui). Everything else goes to [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin).\n\n**Before you write the patch.** Read the AI policy. You must understand the change, be able to write it yourself, and explain it in your own words. Do not paste AI comments to reviewers. Autonomous agents must not open or drive the pull request.\n\n**Workflow the project documents:**\n\n1. Fork the repository (once).\n2. Create a topic branch. Do not work on `master`.\n3. Commit patches. Keep commits atomic. Do not mix formatting or code moves with behaviour changes. Each commit should build and pass tests on its own.\n4. Push to your fork and open the pull request.\n\nCommit messages: short subject (50 characters max), blank line, then the reasoning. Prefix the pull request title with the area, for example `doc:`, `test:`, `rpc:`, `wallet:`, `net:`. The description says *what* and *why*. Do not put `@` mentions in the pull request description or in commit messages.\n\n**Tests and docs.** Authors must have tested their changes and must say which tests cover them, or give the manual steps. Bug fixes should include a test that fails before the fix when that is practical. Update comments and docs when behaviour changes. Follow [developer notes](https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md).\n\n**Review etiquette.**\n\n- Reply to every review comment. You may disagree; say so.\n- Do not open several pull requests for the same change.\n- If asked to squash fixup commits, do that and force-push your branch.\n- Rebase onto current upstream when asked: `git fetch https://github.com/bitcoin/bitcoin` then `git rebase FETCH_HEAD`.\n- Concept ACK means agreement with the goal, not a code review. ACK means the reviewer reviewed that commit.\n- While you wait, review someone else's pull request.\n\nA first pull request should be small: a docs fix you can defend, a test, or a clearly reproduced bug. Do not start with consensus, refactoring of consensus code, or a drive-by style cleanup. The contributing guide says new contributors should not open refactoring pull requests.\n\nOSMA will not open the pull request for you and will not ACK the diff.\n\n### Exercise\n\n1. Create a fork of `bitcoin/bitcoin` (or use a docs-only thought experiment if you cannot push yet). Create a branch named for a docs or test change.\n2. Write a sample pull request title and body for a one-line docs fix: what, why, and how you checked it. Do not open the pull request unless the change is real and you have built the tree.\n3. Read the AI policy and write two sentences on what you must be able to do without the model.\n4. Read the peer review section of CONTRIBUTING.md and list the difference between Concept ACK and ACK.\n",
+      "quiz": [
+        {
+          "prompt": "A Bitcoin Core pull request title should:",
+          "choices": [
+            "Start with the author's GitHub username",
+            "Be prefixed with the area, such as doc: or test:",
+            "Include @mentions of maintainers",
+            "Always start with consensus: so it is noticed"
+          ]
+        },
+        {
+          "prompt": "If you used an AI tool while preparing a Bitcoin Core change, you must:",
+          "choices": [
+            "List the model as a commit co-author",
+            "Understand and explain the work in your own words, and not paste AI replies to reviewers",
+            "Skip tests because the model already checked the code",
+            "Open the pull request from an autonomous agent account"
+          ]
+        }
+      ]
+    },
+    "start-lightning-contribution": {
+      "id": "start-lightning-contribution",
+      "path_id": "start-here",
+      "title": "Making a first LND or LDK contribution",
+      "order": 5,
+      "summary": "Build LND or LDK from the official docs, start with review, and keep protocol changes tied to the BOLTs.",
+      "concepts": [
+        "lnd",
+        "ldk",
+        "bolt",
+        "good first review"
+      ],
+      "keywords": [
+        "lnd",
+        "ldk",
+        "lightning contribution",
+        "first lightning",
+        "make install",
+        "cargo test"
+      ],
+      "sources": [
+        {
+          "title": "LND installation",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/INSTALL.md"
+        },
+        {
+          "title": "LND code contribution guidelines",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md"
+        },
+        {
+          "title": "LND review guide",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/review.md"
+        },
+        {
+          "title": "LND development guidelines",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/development_guidelines.md"
+        },
+        {
+          "title": "LDK contributing guide",
+          "url": "https://github.com/lightningdevkit/rust-lightning/blob/main/CONTRIBUTING.md"
+        },
+        {
+          "title": "Lightning BOLTs",
+          "url": "https://github.com/lightning/bolts"
+        }
+      ],
+      "body": "Pick one Lightning codebase for your first contribution. LND is a Go daemon. LDK (`rust-lightning`) is a Rust library you embed in a wallet. Both settle on Bitcoin. Neither is a place to start with channel-state or cryptography changes.\n\n### LND\n\nInstall Go at the version required by `go.mod`, following [docs/INSTALL.md](https://github.com/lightningnetwork/lnd/blob/master/docs/INSTALL.md). Then, from that same install guide:\n\n```bash\ngit clone https://github.com/lightningnetwork/lnd\ncd lnd\nmake install\n```\n\nThat builds the current `master` branch. For a tagged release, check out the tag first. The install guide says `master` is not recommended for mainnet.\n\nThe [contribution guidelines](https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md) ask new contributors to start with issue triage and pull-request review. Use the [`good first review`](https://github.com/lightningnetwork/lnd/pulls?q=is%3Aopen+is%3Apr+label%3A%22good+first+review%22) label. Announce plans before you start work. Keep commits small. Follow [development guidelines](https://github.com/lightningnetwork/lnd/blob/master/docs/development_guidelines.md) (including the 80-character line limit and tests). CI does not run on a new pull request until a maintainer removes the `ci-hold` label. After review, add a release-note fragment under `docs/release-notes/unreleased/` unless reviewers say otherwise.\n\nRequired reading named by LND includes [Effective Go](https://go.dev/doc/effective_go), the [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf), and the [Lightning whitepaper](https://lightning.network/lightning-network-paper.pdf). The living spec is the [BOLTs](https://github.com/lightning/bolts).\n\n### LDK\n\nFollow [CONTRIBUTING.md](https://github.com/lightningdevkit/rust-lightning/blob/main/CONTRIBUTING.md):\n\n```bash\ngit clone https://github.com/lightningdevkit/rust-lightning.git\ncd rust-lightning\ncargo test\n```\n\nFormat with the toolchain the contributing guide names (`cargo +1.85.0 fmt` at the time this lesson was written — check the file). Run `cargo clippy`. The minimum supported Rust version is stated in that guide (1.75.0 when this lesson was written). Commits should be atomic and each commit should compile and pass tests. Discuss design on the LDK Discord `#ldk-dev` channel or in the issue before a large change. Channel state-machine bugs can lose funds.\n\n### Exercise\n\n1. Build either LND (`make install`) or LDK (`cargo test`) and record the command and the result.\n2. Read the contribution guide for the project you built. Write the project's own advice to new contributors in two sentences.\n3. Open one `good first review` pull request on LND, or one small open pull request on LDK. Do not comment until you have read the diff. Then write a private review note: what the change claims, what you checked, and what you did not check.\n4. Find the BOLT that covers payment channels ([BOLT 2](https://github.com/lightning/bolts/blob/master/02-peer-protocol.md)) and skim the headings. You do not need to implement it.\n",
+      "quiz": [
+        {
+          "prompt": "LND's contribution guidelines tell new contributors to start with:",
+          "choices": [
+            "A large refactor of htlcswitch",
+            "Issue triage and pull-request review",
+            "Changing mainnet fee policy",
+            "Opening several typo pull requests"
+          ]
+        },
+        {
+          "prompt": "LDK's contributing guide asks that each commit:",
+          "choices": [
+            "Mix formatting and behaviour so the diff is shorter",
+            "Compile and pass tests on its own",
+            "Skip rustfmt until merge",
+            "Change the BOLTs if a test fails"
+          ]
+        }
+      ]
+    },
+    "start-reviewing-prs": {
+      "id": "start-reviewing-prs",
+      "path_id": "start-here",
+      "title": "Reviewing pull requests",
+      "order": 6,
+      "summary": "How to review a Bitcoin or Lightning pull request without pretending you ran tests you skipped.",
+      "concepts": [
+        "code review",
+        "ACK",
+        "NACK",
+        "tested",
+        "review club"
+      ],
+      "keywords": [
+        "review",
+        "reviewing",
+        "ack",
+        "nack",
+        "code review",
+        "pull request review"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide — peer review",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md#peer-review"
+        },
+        {
+          "title": "Bitcoin Core PR Review Club",
+          "url": "https://bitcoincore.reviews/"
+        },
+        {
+          "title": "LND review guide",
+          "url": "https://github.com/lightningnetwork/lnd/blob/master/docs/review.md"
+        },
+        {
+          "title": "LDK contributing guide — peer review",
+          "url": "https://github.com/lightningdevkit/rust-lightning/blob/main/CONTRIBUTING.md#peer-review"
+        },
+        {
+          "title": "Jon Atack — How to review Bitcoin Core PRs",
+          "url": "https://github.com/jonatack/bitcoin-development/blob/master/how-to-review-bitcoin-core-prs.md"
+        }
+      ],
+      "body": "Review is the scarce resource. A careful review is a contribution even if you never open a pull request of your own.\n\n**Bitcoin Core.** Anyone may review. Conceptual review uses `Concept ACK` / `Concept NACK` and `Approach ACK` / `Approach NACK`. A NACK needs a reason. Code review begins with `ACK <commit>` of the branch tip you actually reviewed, plus how you reviewed it. Say whether you tested the code. A `nit` is a trivial, often non-blocking comment. Source: [CONTRIBUTING.md peer review](https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md#peer-review). Practise on [PR Review Club](https://bitcoincore.reviews/). Jon Atack's [review guide](https://github.com/jonatack/bitcoin-development/blob/master/how-to-review-bitcoin-core-prs.md) is a widely cited walkthrough; the repository contributing guide still wins if they differ.\n\n**LND.** The [review guide](https://github.com/lightningnetwork/lnd/blob/master/docs/review.md) says to pick a pull request that fits your experience, prefer `good first review` when you are new, compile the code, run the unit tests for the changed area, and keep logs of what you ran. Review commit by commit. Propose specific extra tests rather than \"needs more tests\".\n\n**LDK.** Review the concept before style. Anyone may comment. Source: [CONTRIBUTING.md peer review](https://github.com/lightningdevkit/rust-lightning/blob/main/CONTRIBUTING.md#peer-review).\n\nA review you can stand behind:\n\n1. Restate the pull request goal in one sentence.\n2. Check out the commit you are reviewing. Record the hash.\n3. Build, if the project is one you can build. Run the tests that cover the change.\n4. Read the diff. Ask what happens on the error path, not only the happy path.\n5. Separate blocking issues from nits.\n6. Write the review in your own words. Do not paste an AI review. If you used a tool, say so and add your own judgement.\n7. Do not ACK a commit you did not read. OSMA will not ACK for you.\n\n### Exercise\n\n1. Join or read a recent [PR Review Club](https://bitcoincore.reviews/) session. Write the question the host asked and your answer after reading the notes.\n2. Check out one open pull request from LND `good first review` or from Bitcoin Core. Record the commit hash.\n3. Write a draft review with: goal, what you ran, one blocking question or \"none found\", and one nit. Do not post it until you have actually read the diff. If you post it, keep the same honesty about what you tested.\n4. Read Bitcoin Core's definitions of Concept ACK and ACK again. Circle which one your draft is.\n",
+      "quiz": [
+        {
+          "prompt": "On Bitcoin Core, an ACK should name:",
+          "choices": [
+            "Only the pull request number",
+            "The commit you reviewed, and how you reviewed it",
+            "The author's username and nothing else",
+            "A promise to merge"
+          ]
+        },
+        {
+          "prompt": "If you did not run the tests, your review should:",
+          "choices": [
+            "Claim you tested the code so the review looks stronger",
+            "Say that you reviewed the code and did not test it",
+            "Stay silent about testing",
+            "Ask OSMA to ACK the diff"
+          ]
+        }
+      ]
+    },
+    "utxos": {
+      "id": "utxos",
+      "path_id": "bitcoin-fundamentals",
+      "title": "UTXOs",
+      "order": 1,
+      "summary": "Bitcoin tracks coins as unspent transaction outputs, not as account balances.",
+      "concepts": [
+        "utxo",
+        "utxos",
+        "unspent transaction output",
+        "coin"
+      ],
+      "keywords": [
+        "utxo",
+        "utxos",
+        "unspent",
+        "coin selection",
+        "change output"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Developer Guide — Transactions",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "body": "A Bitcoin full node does not store a balance for each address. It stores the **UTXO set**: every unspent transaction output. An output leaves that set once a later transaction spends it.\n\nA transaction output is a record of value (an integer number of satoshis) plus a locking script (`scriptPubKey`) that says who may spend it. An output is identified by an **outpoint**: the transaction id that created it, and the output index (`vout`) inside that transaction.\n\nSpending means naming that outpoint as an input and supplying an unlocking witness (a signature, a script, or both) that the locking script accepts. Once the spending transaction is confirmed under consensus rules, the old output leaves the UTXO set and the new outputs enter it. The same outpoint cannot be spent twice. That is the double-spend rule, enforced by every validating node, not by an account ledger.\n\nThe fee is not a separate field. It is the difference:\n\n`fee = sum(input values) − sum(output values)`\n\nWallets hide this. They select UTXOs (coin selection), build outputs for the payment and usually a **change output** back to the wallet, and leave the remainder as the fee. If you forget change, the remainder is the fee. That mistake is real, and reviewers look for it in wallet code.\n\nWhy this matters for contributors:\n\n- Wallet bugs are usually UTXO bugs: wrong outpoint, missing change, double-counting a coin, or treating an unconfirmed output as settled.\n- \"Balance\" in a UI is a sum of spendable UTXOs, sometimes excluding immature coinbase outputs (100 confirmations) and locked coins.\n- Bitcoin Core's chainstate, BDK's local chain, and Electrum-style wallets are all views of this same model. When you read those codebases, look for outpoints, not account rows.\n\nA useful exercise: pick one of your own transactions on a block explorer and name each input's previous outpoint, each output's value and script type, and the implied fee.\n",
+      "quiz": [
+        {
+          "prompt": "What does a Bitcoin transaction consume?",
+          "choices": [
+            "A global account balance stored by miners",
+            "Specific unspent outputs identified by outpoint",
+            "The recipient's public key hash only",
+            "A mempool entry chosen by the sender"
+          ]
+        },
+        {
+          "prompt": "Where is the transaction fee stored?",
+          "choices": [
+            "In a dedicated fee field on every output",
+            "It is implied: input value minus output value",
+            "In the block header",
+            "Only inside the Lightning commitment transaction"
+          ]
+        },
+        {
+          "prompt": "A change output is:",
+          "choices": [
+            "An output that pays the leftover value back to the sender's wallet",
+            "A rewrite of an earlier confirmed transaction",
+            "The miner subsidy",
+            "Required by consensus on every transaction"
+          ]
+        }
+      ]
+    },
+    "transactions": {
+      "id": "transactions",
+      "path_id": "bitcoin-fundamentals",
+      "title": "Transactions",
+      "order": 2,
+      "summary": "The structure of a Bitcoin transaction, txids, and witness data.",
+      "concepts": [
+        "transaction",
+        "txid",
+        "wtxid",
+        "witness",
+        "locktime",
+        "sequence"
+      ],
+      "keywords": [
+        "transaction",
+        "transactions",
+        "txid",
+        "wtxid",
+        "locktime",
+        "sequence",
+        "psbt"
+      ],
+      "sources": [
+        {
+          "title": "BIP 141 — Segregated Witness",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki"
+        },
+        {
+          "title": "BIP 174 — PSBT",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki"
+        }
+      ],
+      "body": "A Bitcoin transaction is a message that spends old outputs and creates new ones. The fields you will meet in every implementation:\n\n- **version** — currently used with relative locktime rules (BIP 68).\n- **inputs** — each one points at an outpoint, carries a `sequence` number, and (before segwit, or alongside it) a `scriptSig`.\n- **outputs** — value plus `scriptPubKey`.\n- **locktime** — a block height or timestamp before which the transaction is not valid, when an input sequence is not final.\n- **witness** — segwit unlocking data, stored outside the legacy serialization.\n\nTwo hashes matter:\n\n- **txid** hashes the transaction *without* the witness. Segwit was designed this way so a third party cannot malleate the id by tweaking the witness.\n- **wtxid** commits to the witness as well. Blocks commit to txids via the merkle root. A witness commitment in the coinbase commits to the wtxids.\n\n**Segwit** (BIP 141) fixed txid malleability, which unblocked Lightning: a channel needs transaction ids that stay put while signatures are being exchanged. It also introduced **block weight**. Witness bytes are counted less heavily than base bytes. Fees are usually discussed in satoshis per virtual byte (sat/vB).\n\n**PSBT** (BIP 174, plus later BIPs) is how software wallets, hardware wallets, and multisig coordinators pass a transaction around before it is fully signed. BDK and Bitcoin Core both speak PSBT. If you are contributing to wallet code, learn PSBT before you invent a new unsigned-transaction format.\n\nWhen you read a codebase, separate three layers that people mix up:\n\n1. **Consensus serialization** — what is valid in a block.\n2. **Policy / standardness** — what a node will relay and keep in its mempool.\n3. **Wallet representation** — PSBT, descriptors, address books.\n\nA review comment that says \"this is invalid\" should say which layer it means.\n",
+      "quiz": [
+        {
+          "prompt": "Why does the txid exclude the witness?",
+          "choices": [
+            "So miners can compress blocks",
+            "So changing the witness does not change the transaction id",
+            "Because witness data is not hashed by SHA-256",
+            "So locktime can be edited after broadcast"
+          ]
+        },
+        {
+          "prompt": "A PSBT is mainly used to:",
+          "choices": [
+            "Replace the peer-to-peer protocol",
+            "Coordinate signing of a transaction across wallets and devices",
+            "Store the UTXO set on disk",
+            "Announce a block header"
+          ]
+        }
+      ]
+    },
+    "scripts": {
+      "id": "scripts",
+      "path_id": "bitcoin-fundamentals",
+      "title": "Scripts and addresses",
+      "order": 3,
+      "summary": "Locking scripts, common output types, and why Taproot exists.",
+      "concepts": [
+        "script",
+        "scriptpubkey",
+        "p2pkh",
+        "p2sh",
+        "p2wpkh",
+        "p2wsh",
+        "p2tr",
+        "taproot",
+        "miniscript",
+        "descriptor"
+      ],
+      "keywords": [
+        "script",
+        "scripts",
+        "p2pkh",
+        "p2sh",
+        "p2wpkh",
+        "p2wsh",
+        "p2tr",
+        "taproot",
+        "schnorr",
+        "miniscript",
+        "descriptor",
+        "address"
+      ],
+      "sources": [
+        {
+          "title": "BIP 341 — Taproot",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
+        },
+        {
+          "title": "BIP 380 — Output Script Descriptors",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki"
+        }
+      ],
+      "body": "Bitcoin Script is a small stack language. It is not a general smart-contract platform. An output's `scriptPubKey` locks the coins. Spending pushes inputs onto the stack (via `scriptSig` and/or the witness) and the script must finish with a true result. The interpreter in Bitcoin Core lives around `src/script/interpreter.cpp`. rust-bitcoin and rust-miniscript implement the same rules in Rust.\n\nOutput types you should recognize on sight:\n\n| Name | What is locked | Typical use |\n| --- | --- | --- |\n| P2PKH | A public-key hash | Legacy addresses starting with `1` |\n| P2SH | A hash of a redeem script | Legacy multisig, addresses starting with `3` |\n| P2WPKH | A witness public-key hash | Native segwit `bc1q` |\n| P2WSH | A witness script hash | Native segwit multisig |\n| P2TR | A Taproot output key | `bc1p`, key-path or script-path spend |\n\n**Taproot** (BIPs 340, 341, 342) uses Schnorr signatures. A P2TR output can be spent with a single key-path signature, or by revealing a script path committed in a merkle tree of scripts. The common case looks like a single-key spend, which is good for privacy and for fees.\n\n**Descriptors** (BIP 380 and friends) are a human-readable way to say \"how this wallet derives output scripts.\" They replaced the habit of importing a bare xpub and hoping every wallet interpreted it the same way. Bitcoin Core and BDK both use them.\n\n**Miniscript** is a structured subset of Script. Instead of hand-writing opcodes, you compose fragments (`pk`, `and_v`, `older`, `thresh`, …) that can be analyzed for spending cost, malleability, and whether a sane satisfaction exists. rust-miniscript and Bitcoin Core's miniscript compiler are the projects to read.\n\nConsensus will reject a script that breaks the rules (disabled opcodes, unclean stack, failed signature, resource limits). Policy may reject additional shapes as non-standard even though a miner could include them. When you change script code, say which one you are touching, and add vectors. Do not \"clean up\" the interpreter.\n",
+      "quiz": [
+        {
+          "prompt": "A P2TR output (`bc1p`) can be spent by:",
+          "choices": [
+            "Only a legacy scriptSig",
+            "A key-path Schnorr signature, or a revealed script path",
+            "Any miner, without a signature",
+            "The mempool, automatically after 100 blocks"
+          ]
+        },
+        {
+          "prompt": "Miniscript is useful because it:",
+          "choices": [
+            "Lets you analyze and compose Script policies instead of raw opcodes",
+            "Removes the need for signatures",
+            "Is a replacement for the peer-to-peer network",
+            "Sets the block subsidy"
+          ]
+        }
+      ]
+    },
+    "blocks": {
+      "id": "blocks",
+      "path_id": "bitcoin-fundamentals",
+      "title": "Blocks and proof of work",
+      "order": 4,
+      "summary": "What a block commits to, and how difficulty retargets.",
+      "concepts": [
+        "block",
+        "proof of work",
+        "merkle root",
+        "difficulty",
+        "subsidy"
+      ],
+      "keywords": [
+        "block",
+        "blocks",
+        "merkle",
+        "difficulty",
+        "proof of work",
+        "subsidy",
+        "coinbase",
+        "header"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Developer Guide — Block chain",
+          "url": "https://developer.bitcoin.org/devguide/block_chain.html"
+        }
+      ],
+      "body": "A block is a header plus a list of transactions. The header is what proof-of-work covers:\n\n- version\n- hash of the previous block header\n- merkle root of the transaction ids\n- time\n- compact difficulty target (`nBits`)\n- nonce\n\nThe block hash is the double SHA-256 of that 80-byte header. A valid header's hash, interpreted as an integer, must be below the target. Miners vary the nonce, the coinbase transaction (which changes the merkle root), and other fields until they find one.\n\nThe **merkle root** commits to the txids in order. A node that has the header can later ask peers for the transactions and check they hash to that root. Segwit adds a witness commitment inside the coinbase so the witnesses are committed too.\n\nThe first transaction is the **coinbase**. It may create new bitcoin up to the subsidy for that height, plus the fees of the block. The subsidy started at 50 BTC and halves every 210,000 blocks. Coinbase outputs are immature for 100 blocks. Changing the subsidy schedule is a consensus change with economic consequences. It is not a good first issue. It is a thing you discuss in public for a long time, and most such proposals should be expected to fail.\n\n**Difficulty** retargets every 2016 blocks so that the average interval stays near ten minutes. Nodes do not trust a miner's clock blindly: there are median-time-past rules and future-time limits. If you touch time or difficulty code, read the existing tests before you invent a new formula.\n\nBlocks are a chain because each header names its parent. A reorganization happens when a competing chain has more work. Nodes reorg by disconnecting blocks and connecting the new ones. Wallet code that assumes \"one confirmation is forever\" is wrong. Reviewers of wallet and Lightning code ask what happens on reorg.\n",
+      "quiz": [
+        {
+          "prompt": "What does proof of work commit to?",
+          "choices": [
+            "Only the coinbase subsidy",
+            "The block header, which includes the merkle root of transaction ids",
+            "Every peer's mempool",
+            "The miner's domain name"
+          ]
+        },
+        {
+          "prompt": "The block subsidy:",
+          "choices": [
+            "Is chosen by each miner independently",
+            "Follows a consensus schedule and halves every 210,000 blocks",
+            "Is paid through Lightning invoices",
+            "Is reset whenever the mempool is empty"
+          ]
+        }
+      ]
+    },
+    "consensus": {
+      "id": "consensus",
+      "path_id": "bitcoin-fundamentals",
+      "title": "Consensus rules",
+      "order": 5,
+      "summary": "What every full node enforces, and why soft forks are slow on purpose.",
+      "concepts": [
+        "consensus",
+        "soft fork",
+        "hard fork",
+        "full node",
+        "validation"
+      ],
+      "keywords": [
+        "consensus",
+        "soft fork",
+        "hard fork",
+        "validation",
+        "full node",
+        "chain split"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "body": "**Consensus rules** are the checks a full node runs before it accepts a block or a transaction into its view of the chain. They include the subsidy, the 21 million cap, script validity, block weight limits, signature rules, coinbase maturity, and the structure of transactions. If two honest nodes disagree on these rules, they can follow different chains. That is a chain split. Money that is valid on one side may be invalid on the other.\n\nBitcoin Core is the implementation most nodes run, but it is not the definition of Bitcoin by job title. The rules are whatever the economic majority of validating nodes actually enforce. A pull request does not change consensus when it is merged. It changes consensus when people run it.\n\nTwo words you must not mix up:\n\n- A **soft fork** tightens rules. Old nodes still see new blocks as valid, if the fork is designed that way. Taproot and segwit were soft forks. They still need wide review because a bug is a consensus bug.\n- A **hard fork** loosens or replaces a rule that old nodes reject. It requires every validating participant to upgrade in coordination.\n\n**Policy** is everything else a node does: what it relays, what it keeps in the mempool, how it chooses packages, which addresses it hands out. Two nodes can have different policies and still agree on the chain. Standardness, default minimum relay fees, and replace-by-fee policy are policy.\n\nContributor rules of thumb:\n\n- Do not open a drive-by consensus pull request. Write a design note, post it where the project actually talks (for protocol changes, the bitcoin-dev mailing list), and expect years, not days.\n- In review, if a patch changes `validation`, `script`, or consensus constants, say so in the first paragraph of your review.\n- Tests for consensus behavior are not optional. A refactor that \"should not change behavior\" still needs a reason, and often a test that pins the old vectors.\n- Never tell a new contributor to ACK a consensus change they cannot explain.\n\n`src/consensus/` in Bitcoin Core is small. Most consensus logic is spread through validation and the script interpreter. Do not assume a folder name is the whole rule set.\n",
+      "quiz": [
+        {
+          "prompt": "Which statement is true?",
+          "choices": [
+            "Mempool policy and consensus are the same thing",
+            "Consensus is what nodes must agree on to stay on one chain; policy is local relay and mining preference",
+            "A merged pull request immediately changes the network's consensus rules",
+            "Only miners validate scripts"
+          ]
+        },
+        {
+          "prompt": "A soft fork is best described as:",
+          "choices": [
+            "A tightening of rules that old nodes can still accept if it is constructed carefully",
+            "Any change to a wallet label",
+            "Deleting the mempool",
+            "A hard cutover where old nodes reject new blocks on purpose"
+          ]
+        }
+      ]
+    },
+    "p2p": {
+      "id": "p2p",
+      "path_id": "bitcoin-fundamentals",
+      "title": "The peer-to-peer network",
+      "order": 6,
+      "summary": "How nodes find each other and trade blocks and transactions.",
+      "concepts": [
+        "p2p",
+        "peer-to-peer",
+        "inv",
+        "compact block",
+        "addr"
+      ],
+      "keywords": [
+        "p2p",
+        "peer",
+        "peers",
+        "inv",
+        "getdata",
+        "compact block",
+        "addr",
+        "gossip",
+        "network"
+      ],
+      "sources": [
+        {
+          "title": "BIP 152 — Compact Block Relay",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0152.mediawiki"
+        }
+      ],
+      "body": "Bitcoin nodes talk a custom binary protocol over TCP. Peers are untrusted. Your node checks everything they send against consensus and policy. A peer can omit transactions, send junk, or lie about its peers. That is normal. Validation is local.\n\nThe handshake starts with `version` and `verack`. After that, the messages you will see in code and logs:\n\n- `addr` / `addrv2` — gossip of peer addresses.\n- `inv` — \"I have these txids or block hashes.\"\n- `getdata` — \"Send me those.\"\n- `tx` and `block` — the objects themselves.\n- `ping` / `pong` — liveness.\n- compact blocks (BIP 152) — a short block sketch so the receiver can rebuild the block from its mempool instead of downloading every transaction again.\n\nIn Bitcoin Core, connection management is mostly `src/net.cpp` and message handling is mostly `src/net_processing.cpp`. Those files are large because the protocol is stateful: each peer has a sync state, an inventory filter, and rate limits. A good first read is one message type, not the whole file.\n\nDesign habits that show up in review:\n\n- Do not trust a peer's claim about fee, confirmations, or \"this transaction is standard.\" Check it.\n- Peer punishment (discouragement, disconnect) should match the offense. Over-punishing honest peers is a real bug.\n- Extra round trips and extra allocations in the hot path get scrutiny. So do changes that make eclipse-style partitioning easier. You do not need to design an attack to review this code. You do need to ask \"what if this peer is lying?\"\n- Protocol changes that are not backward compatible need a design discussion before a patch. Many changes ship as new messages negotiated in `version`, or via service bits.\n\nOther projects speak related protocols. Lightning implementations speak BOLT peer messages on top of their own transports. Do not assume a Bitcoin `inv` and a Lightning `channel_announcement` are the same layer.\n",
+      "quiz": [
+        {
+          "prompt": "Why does a node re-validate data from peers?",
+          "choices": [
+            "Peers are trusted miners",
+            "Peers are untrusted and can lie or omit data",
+            "The mempool is consensus",
+            "Validation only happens on the miner who found the block"
+          ]
+        },
+        {
+          "prompt": "Compact blocks (BIP 152) exist to:",
+          "choices": [
+            "Raise the block subsidy",
+            "Send a short sketch so a node can rebuild a block from transactions it already has",
+            "Replace script verification",
+            "Remove the need for a merkle root"
+          ]
+        }
+      ]
+    },
+    "mempool": {
+      "id": "mempool",
+      "path_id": "bitcoin-fundamentals",
+      "title": "Mempool and policy",
+      "order": 7,
+      "summary": "Unconfirmed transactions, fees, RBF, and why mempools disagree.",
+      "concepts": [
+        "mempool",
+        "policy",
+        "rbf",
+        "fee",
+        "package relay"
+      ],
+      "keywords": [
+        "mempool",
+        "policy",
+        "rbf",
+        "replace-by-fee",
+        "fee",
+        "fees",
+        "sat/vb",
+        "cpfp",
+        "package",
+        "standardness",
+        "dust"
+      ],
+      "sources": [
+        {
+          "title": "BIP 125 — Opt-in Replace-by-Fee",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki"
+        }
+      ],
+      "body": "The **mempool** is one node's set of valid, unconfirmed transactions it is willing to relay or mine. It is not a global object. Your mempool and a miner's mempool can differ, and both can be \"correct.\"\n\nBefore a transaction enters the mempool it must pass consensus checks (it could legally appear in a block) and policy checks. Policy includes:\n\n- **standardness** — script forms the node is willing to relay, not the full set miners could accept.\n- **dust** — outputs so small they cost more to spend than they are worth, which nodes refuse by default.\n- **minimum relay fee** and the dynamic mempool fee floor — when the mempool is full, cheap transactions are evicted.\n- **ancestor and descendant limits** — caps on unconfirmed chains of transactions, so one wallet cannot fill the mempool with a huge dependency graph.\n- **replace-by-fee (RBF)** — BIP 125 opt-in replacement: a later transaction that spends the same inputs can replace an earlier one if it signals replacement and pays enough new fee.\n- **child-pays-for-parent (CPFP)** — a child transaction with a high fee can make miners want the low-fee parent. Package relay is the ongoing work to evaluate such groups fairly.\n\nFees are usually measured in **sat/vB** (satoshis per virtual byte). Virtual size comes from segwit weight: `weight / 4`. Wallet fee estimation looks at recent blocks and the local mempool. It is a guess. Reviewers of fee code ask what happens when the guess is low, when a transaction is pinned by a descendant, and when a replacement is rejected.\n\nContributor notes:\n\n- A policy change can have real effects on Lightning and on wallets even though it is not consensus. Treat it as a design change. Bitcoin Core expects discussion for policy changes.\n- Do not write tests that assume every node has the same mempool.\n- In Bitcoin Core, start with `src/policy/` and `src/txmempool.cpp`, then the functional tests under `test/functional` that cover `mempool_*` and `rpc_packages`.\n- If your patch \"just\" changes relay, say so. Reviewers will ask whether it creates a pinning vector or a censorship footgun. Answer that in the pull request body.\n",
+      "quiz": [
+        {
+          "prompt": "Two honest nodes can have different mempools because:",
+          "choices": [
+            "The mempool is a consensus rule and one of them is on a fork",
+            "Mempool contents are local policy, not a single global set",
+            "UTXOs are optional",
+            "Only miners are allowed to store transactions"
+          ]
+        },
+        {
+          "prompt": "Opt-in RBF allows:",
+          "choices": [
+            "A replacement transaction that spends the same inputs and pays a sufficient fee",
+            "Editing a confirmed block",
+            "Spending the same output twice inside one block",
+            "Removing the need for a signature"
+          ]
+        }
+      ]
+    },
+    "bips": {
+      "id": "bips",
+      "path_id": "bitcoin-fundamentals",
+      "title": "BIPs and how Bitcoin changes",
+      "order": 8,
+      "summary": "What a BIP is for, and what it does not do by itself.",
+      "concepts": [
+        "bip",
+        "bips",
+        "bitcoin improvement proposal",
+        "specification"
+      ],
+      "keywords": [
+        "bip",
+        "bips",
+        "improvement proposal",
+        "bitcoin-dev",
+        "specification",
+        "spec"
+      ],
+      "sources": [
+        {
+          "title": "BIP 2 — BIP process",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki"
+        },
+        {
+          "title": "Bitcoin BIPs repository",
+          "url": "https://github.com/bitcoin/bips"
+        }
+      ],
+      "body": "A **Bitcoin Improvement Proposal** is a document. It is not a software release and it is not a vote that binds miners or nodes. BIP 2 describes the process. Proposals are discussed, numbered, and given a status (draft, proposed, final, rejected, and so on).\n\nBIPs come in flavors:\n\n- **Standards track** — changes that want interoperability, such as a new script version or a new address format.\n- **Informational** — descriptions and design notes.\n- **Process** — changes to the process itself.\n\nThe path that actually changes the network is longer than the document:\n\n1. Someone writes a clear problem statement. Often this starts on the **bitcoin-dev** mailing list, not as a pull request full of code.\n2. People try to break the idea: incentive problems, upgrade pain, implementation cost, simpler alternatives.\n3. A BIP number gets assigned once the idea is concrete enough to talk about precisely.\n4. Implementations experiment. For consensus changes, that experiment is conservative and heavily reviewed.\n5. Users run the code. Activation, if any, follows the mechanism in the BIP (flag day, miner signaling, or something else). None of this is automatic because a document was merged.\n\nFor a new contributor, BIPs are the reading list. When a review comment says \"this violates BIP 341,\" open the BIP and quote the section. Do not paraphrase from memory if the text is short enough to check.\n\nGood habits:\n\n- Search closed BIPs and old mailing-list threads before proposing a new opcode or a new policy.\n- A documentation typo in the BIPs repo is a real contribution. So is a missing test vector that the BIP already specifies.\n- Do not open a Bitcoin Core pull request that \"implements a BIP\" you drafted last week. The BIP is the proposal. The implementation follows review, and many BIPs should not be implemented.\n- Process proposals and consensus proposals have different audiences. A wallet descriptor BIP and a block-subsidy BIP are not reviewed the same way.\n\nThe Lightning equivalent of this culture is the **BOLT** specifications in `lightning/bolts`, discussed on the lightning-dev list. Same lesson: the spec is a document, the implementations (LDK, LND, Core Lightning, Eclair, and others) are where it becomes software, and they are allowed to lag or disagree until a feature is actually interoperable.\n",
+      "quiz": [
+        {
+          "prompt": "Merging a BIP means:",
+          "choices": [
+            "The network has activated a new consensus rule",
+            "A design document was accepted into the BIP repository, not that nodes enforce it",
+            "Miners must upgrade within one retarget period",
+            "Bitcoin Core will reject blocks that ignore it the next day"
+          ]
+        },
+        {
+          "prompt": "Where do Bitcoin protocol ideas usually get discussed before code?",
+          "choices": [
+            "Only in a private chat with one maintainer",
+            "On the bitcoin-dev mailing list and in the relevant project forums",
+            "By force-pushing to master",
+            "Inside the mempool"
+          ]
+        }
+      ]
+    },
+    "lightning-channels": {
+      "id": "lightning-channels",
+      "path_id": "lightning",
+      "title": "Payment channels",
+      "order": 1,
+      "summary": "A Lightning channel is a 2-of-2 Bitcoin contract with an off-chain balance sheet.",
+      "concepts": [
+        "lightning channel",
+        "commitment transaction",
+        "htlc",
+        "funding transaction"
+      ],
+      "keywords": [
+        "channel",
+        "channels",
+        "commitment",
+        "htlc",
+        "funding",
+        "penalty",
+        "justice"
+      ],
+      "sources": [
+        {
+          "title": "BOLT 2 — Peer protocol",
+          "url": "https://github.com/lightning/bolts/blob/master/02-peer-protocol.md"
+        },
+        {
+          "title": "BOLT 3 — Transactions",
+          "url": "https://github.com/lightning/bolts/blob/master/03-transactions.md"
+        }
+      ],
+      "body": "Lightning moves payments off the global chain without giving up Bitcoin's settlement. Two peers lock bitcoin in a **funding transaction** they both must sign to spend (a 2-of-2). They then exchange **commitment transactions**: each side holds a transaction that spends the funding output and pays the current balances. Those commitment transactions are valid Bitcoin transactions. They are just not broadcast while both peers cooperate.\n\nWhen the balance changes, the peers revoke the old commitment. In the LN-Penalty design used by the original BOLTs, broadcasting a revoked commitment lets the honest peer take the funds with a **penalty** (or \"justice\") transaction. That only works if someone notices in time. A node that is offline can hire a **watchtower** to watch for cheating commitments.\n\nPayments across a channel use **HTLCs** (hash time locked contracts). An HTLC pays the receiver if they reveal a preimage before a timeout, and refunds the sender after that timeout. The timeout is expressed in Bitcoin blocks, so a Lightning timeout is only as good as the chain data the node is watching.\n\nThings contributors get wrong, and reviewers will ask about:\n\n- **Who holds which transaction.** Each peer's commitment transaction is different. A bug that swaps them can look fine in a unit test and fail on mainnet.\n- **CSV and CLTV delays.** `to_self_delay` gives the honest peer time to punish a revoked commitment. Shortening it casually is a funds-loss bug.\n- **Fee estimation on commitment transactions.** Anchor channels and zero-fee commitment designs exist because on-chain fees move. Read the project's current channel type before you copy an old blog post.\n- **Reorgs.** A funding transaction that loses its confirmations unfunds the channel. Implementations track confirmation depth on purpose.\n\nRead BOLT 3 with the code, not instead of the code. The spec is the contract between implementations. Your patch has to keep that contract or explicitly propose a spec change.\n",
+      "quiz": [
+        {
+          "prompt": "A Lightning channel's bitcoin is locked by:",
+          "choices": [
+            "An account balance on a Lightning server",
+            "A Bitcoin funding output that the peers update with off-chain commitment transactions",
+            "The mempool policy of a single miner",
+            "A BIP that replaces proof of work"
+          ]
+        },
+        {
+          "prompt": "A penalty (justice) transaction exists so that:",
+          "choices": [
+            "Miners can claim every HTLC",
+            "An honest peer can take funds if the other broadcasts a revoked commitment",
+            "The mempool can drop dust",
+            "Watchtowers can mine blocks"
+          ]
+        }
+      ]
+    },
+    "lightning-network": {
+      "id": "lightning-network",
+      "path_id": "lightning",
+      "title": "Routing, invoices, and trust",
+      "order": 2,
+      "summary": "How a payment crosses several channels, and what Lightning does not promise.",
+      "concepts": [
+        "lightning routing",
+        "invoice",
+        "bolt11",
+        "bolt12",
+        "liquidity"
+      ],
+      "keywords": [
+        "routing",
+        "invoice",
+        "bolt11",
+        "bolt12",
+        "offers",
+        "liquidity",
+        "mpp",
+        "onion"
+      ],
+      "sources": [
+        {
+          "title": "BOLT 4 — Onion routing",
+          "url": "https://github.com/lightning/bolts/blob/master/04-onion-routing.md"
+        },
+        {
+          "title": "BOLT 11 — Invoices",
+          "url": "https://github.com/lightning/bolts/blob/master/11-invoice-protocol.md"
+        }
+      ],
+      "body": "A Lightning payment is a chain of HTLCs that share a secret. The sender builds an **onion**: each hop can read only its own forwarding instructions (amount, next channel, timelock). Intermediate nodes do not learn the final recipient from the onion. They do learn that they forwarded a payment of some size at some time. Privacy is better than a plain on-chain payment and it is not magic.\n\nThe receiver generates a **payment hash** and, in BOLT 11, an invoice that names the hash, an amount, an expiry, and a route hint if needed. The payment succeeds when the receiver releases the **preimage**. The preimage flows back along the path and each hop claims its HTLC. If something fails, the error propagates back and the sender tries another route.\n\n**BOLT 12 offers** improve on invoices: reusable offers, blinded paths, and invoices fetched over Lightning rather than copied out of band. Support is not uniform across implementations. Check the project before you assume an offer feature exists.\n\nPractical limits reviewers expect you to understand:\n\n- **Liquidity** is local. A channel can have capacity and still be unable to forward in the direction you need.\n- **Timelocks decrease** toward the receiver so an intermediate hop always has time to settle or fail before its upstream HTLC expires. Getting the deltas wrong can stick funds.\n- **MPP** (multi-part payments) splits one payment across several paths. Partial success and timeout handling is a common source of bugs.\n- **Fees** on Lightning are forwarding fees set by each node, separate from Bitcoin transaction fees. Both show up in real systems. Say which one you mean.\n\nLightning is not a custody upgrade by slogan. The node that signs channel state can lose funds if it is backed up badly, if it forgets revocation state, or if it watches the wrong chain. Wallet projects (LDK is often embedded in wallets) get reviewed with that threat in mind.\n",
+      "quiz": [
+        {
+          "prompt": "An intermediate Lightning node can typically see:",
+          "choices": [
+            "The full invoice and the sender's xpub",
+            "Its own forwarding instructions, not the entire route unwrapped",
+            "The Bitcoin mempool of every peer",
+            "The preimage before the receiver releases it"
+          ]
+        },
+        {
+          "prompt": "A BOLT 11 invoice commits to a payment hash so that:",
+          "choices": [
+            "Any hop can settle the HTLC without a secret",
+            "The receiver can claim the funds by revealing the preimage, and forwarders can verify it",
+            "The funding transaction does not need signatures",
+            "The channel never needs an on-chain close"
+          ]
+        }
+      ]
+    },
+    "lightning-implementations": {
+      "id": "lightning-implementations",
+      "path_id": "lightning",
+      "title": "Lightning implementations",
+      "order": 3,
+      "summary": "LDK, LND, Core Lightning, and the BOLTs are different layers of one network.",
+      "concepts": [
+        "ldk",
+        "lnd",
+        "core lightning",
+        "bolts",
+        "eclair"
+      ],
+      "keywords": [
+        "ldk",
+        "lnd",
+        "core lightning",
+        "cln",
+        "bolts",
+        "eclair",
+        "implementation"
+      ],
+      "sources": [
+        {
+          "title": "Lightning BOLTs",
+          "url": "https://github.com/lightning/bolts"
+        },
+        {
+          "title": "Lightning Dev Kit",
+          "url": "https://github.com/lightningdevkit/rust-lightning"
+        },
+        {
+          "title": "LND",
+          "url": "https://github.com/lightningnetwork/lnd"
+        },
+        {
+          "title": "Core Lightning",
+          "url": "https://github.com/ElementsProject/lightning"
+        }
+      ],
+      "body": "The Lightning network is specified by the **BOLTs** (`lightning/bolts`) and implemented by more than one codebase. They interoperate when they follow the same bolt. They diverge when a feature is still experimental.\n\n| Project | Language | How to think about it |\n| --- | --- | --- |\n| BOLTs | Markdown spec | The contract. Changes need cross-implementation review. |\n| LDK (`rust-lightning`) | Rust library | Embeddable Lightning node logic. You bring the chain source, keys, storage, and network. |\n| LND | Go daemon | A full node with a gRPC API, widely deployed, its own wallet and channel graph. |\n| Core Lightning | C daemon | A modular daemon (`lightningd` plus subdaemons). Plugins are a normal extension path. |\n| Eclair | Scala | ACINQ's implementation, often relevant when you are checking interoperability. |\n\nLDK is a library on purpose. A pull request that shells out to bitcoind or opens a socket inside the core crate is probably in the wrong layer. LND and Core Lightning are daemons. A pull request that changes their RPC is user-facing and needs release notes and tests.\n\nContribution shape:\n\n- **Spec work** belongs in `lightning/bolts` and on the lightning-dev mailing list. Implementers will ask you to show that at least two implementations can speak the change.\n- **Interop bugs** need a log from both sides, the BOLT section you think was violated, and a minimal test if the project has one.\n- **Do not \"fix\" a spec violation in one node by making it more lenient** unless the spec is wrong. Lenience becomes the new protocol.\n- Read the project's own contributing file. LND wants `make check` and often integration tests. LDK wants `cargo test` and careful API stability. Core Lightning wants `make check` and a changelog line.\n\nBitcoin on-chain code and Lightning code meet at the funding transaction, the commitment format, feerates, and reorg handling. When you cross that boundary, name both sides in the pull request.\n",
+      "quiz": [
+        {
+          "prompt": "LDK differs from LND in that LDK is:",
+          "choices": [
+            "A specification repository with no code",
+            "A Rust library you embed, not a standalone daemon",
+            "The only implementation allowed to open channels",
+            "A replacement for Bitcoin consensus"
+          ]
+        },
+        {
+          "prompt": "A BOLT change should be treated as:",
+          "choices": [
+            "A private patch to one daemon",
+            "A spec change that other implementations have to be able to follow",
+            "A mempool policy tweak",
+            "An automatic hard fork"
+          ]
+        }
+      ]
+    },
+    "project-maps": {
+      "id": "project-maps",
+      "path_id": "contribution-craft",
+      "title": "How the projects are organized",
+      "order": 1,
+      "summary": "A map of the Bitcoin open-source landscape OSMA cares about.",
+      "concepts": [
+        "bitcoin core",
+        "bdk",
+        "project map",
+        "repository"
+      ],
+      "keywords": [
+        "organized",
+        "organization",
+        "which project",
+        "project map",
+        "landscape",
+        "where to contribute"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core",
+          "url": "https://github.com/bitcoin/bitcoin"
+        },
+        {
+          "title": "Bitcoin Dev Kit",
+          "url": "https://github.com/bitcoindevkit/bdk"
+        }
+      ],
+      "body": "\"Bitcoin open source\" is a collection of projects with different jobs. Picking the right one is the first contribution skill.\n\n**The node.** [Bitcoin Core](https://github.com/bitcoin/bitcoin) is the full-node implementation most of the network runs. Consensus, peer-to-peer networking, the mempool, the wallet, and the RPC server live here. Changes are reviewed in public on GitHub, with a culture closer to a long-running engineering mailing list than to a typical app repo. [libsecp256k1](https://github.com/bitcoin-core/secp256k1) is the signature library it depends on. Treat cryptographic changes there as specialist work.\n\n**Libraries for building software.** [rust-bitcoin](https://github.com/rust-bitcoin/rust-bitcoin) is the Rust crate for primitives (transactions, blocks, addresses, consensus encoding). [rust-miniscript](https://github.com/rust-bitcoin/rust-miniscript) builds policies on top. [BDK](https://github.com/bitcoindevkit/bdk) is a wallet library: descriptors, chain sources, coin selection, PSBT. If you want to build a wallet, start with BDK and rust-bitcoin, not by forking Bitcoin Core's wallet.\n\n**Lightning.** The spec is [lightning/bolts](https://github.com/lightning/bolts). [LDK](https://github.com/lightningdevkit/rust-lightning) is the Rust library. [LND](https://github.com/lightningnetwork/lnd) and [Core Lightning](https://github.com/ElementsProject/lightning) are daemons operators run. Interoperability is the point.\n\n**Applications.** [BTCPay Server](https://github.com/btcpayserver/btcpayserver) is a payment processor. It is often a better first code contribution than consensus code: the domain is payments, the stack is .NET, and issues are more likely to be user-facing.\n\nHow to choose:\n\n- Want to learn the protocol by reading? Pick one subsystem in Bitcoin Core or one crate in rust-bitcoin and read tests.\n- Want a merged pull request that helps users soon? Look at BDK, BTCPay, docs, and tests in the library repos.\n- Want to review rather than author? Bitcoin Core's review club and \"good first review\" culture exist because review is the bottleneck.\n\nOSMA's project guides list build steps and the files to open first. The upstream `README` and `CONTRIBUTING` still win when they disagree with a guide.\n",
+      "quiz": [
+        {
+          "prompt": "BDK is best described as:",
+          "choices": [
+            "A replacement consensus implementation",
+            "A wallet library for descriptors, chain state, and PSBTs",
+            "The Lightning specification",
+            "A mining pool"
+          ]
+        },
+        {
+          "prompt": "libsecp256k1 changes should be treated as:",
+          "choices": [
+            "Beginner-friendly typo fixes in the elliptic-curve implementation",
+            "Specialist cryptographic work with a high review bar",
+            "Lightning invoice formatting",
+            "Mempool eviction policy"
+          ]
+        }
+      ]
+    },
+    "reading-a-codebase": {
+      "id": "reading-a-codebase",
+      "path_id": "contribution-craft",
+      "title": "Reading a Bitcoin codebase",
+      "order": 2,
+      "summary": "A way to learn a repository without reading it from the first file to the last.",
+      "concepts": [
+        "code reading",
+        "tests",
+        "git blame",
+        "subsystem"
+      ],
+      "keywords": [
+        "read the code",
+        "codebase",
+        "understand the repo",
+        "where do I start",
+        "git blame",
+        "subsystem"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core developer notes",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md"
+        }
+      ],
+      "body": "Large Bitcoin projects are not learned by scrolling. Learn them by following one behavior.\n\n1. **Read the contract, not the lore.** Start with `README`, `CONTRIBUTING`, and the doc index. Note the build command and the test command. If you cannot build, you are not ready to change behavior.\n2. **Pick one user-visible behavior.** An RPC, a CLI flag, a wallet method, a BOLT message, a single functional test. Search for the string a user would see.\n3. **Read the test first.** Tests name the cases the authors were afraid of. In Bitcoin Core, `test/functional` is Python and talks to a regtest node. Unit tests sit next to the C++ they cover. In Rust projects, `cargo test` and the `tests/` directory are the map.\n4. **Follow the call one level at a time.** Write down the function, the file, and the question it answers. Stop when you can explain the path out loud.\n5. **Use history.** `git log -p -- path` and `git blame` show why a weird line exists. In these projects the weird line is often a consensus bugfix. Do not delete it because it looks untidy.\n6. **Separate the layers.** Consensus, policy, wallet, RPC, and tests have different review bars. A drive-by refactor that crosses all of them will stall.\n\nBitcoin Core orientation, knowing that files move:\n\n- `src/net.cpp`, `src/net_processing.cpp` — peers and messages\n- `src/txmempool.cpp`, `src/policy/` — mempool policy\n- `src/validation.cpp` — connecting blocks and transactions\n- `src/script/interpreter.cpp` — script rules\n- `src/wallet/` — wallet, which is not consensus\n- `src/rpc/` — the RPC surface\n- `test/functional/` — end-to-end tests on regtest\n\nAsk the mentor to explain a file by owner, repo, and path. Then explain it back in your own words before you propose a patch. If you cannot explain it, you cannot defend it in review.\n",
+      "quiz": [
+        {
+          "prompt": "A practical way to start reading Bitcoin Core is to:",
+          "choices": [
+            "Rewrite `validation.cpp` from scratch",
+            "Follow one RPC or one functional test through the code it calls",
+            "Memorize every file in `src/` in alphabetical order",
+            "Ignore tests until the patch is written"
+          ]
+        },
+        {
+          "prompt": "Before deleting a surprising line, you should:",
+          "choices": [
+            "Assume it is dead code",
+            "Read `git blame` and `git log -p` for that line",
+            "Open a pull request titled `cleanup`",
+            "Disable the unit test that mentions it"
+          ]
+        }
+      ]
+    },
+    "review-culture": {
+      "id": "review-culture",
+      "path_id": "contribution-craft",
+      "title": "Review culture, ACK, and NACK",
+      "order": 3,
+      "summary": "What Bitcoin Core reviewers mean, and why review is the real contribution.",
+      "concepts": [
+        "ack",
+        "nack",
+        "concept ack",
+        "approach ack",
+        "utack",
+        "review"
+      ],
+      "keywords": [
+        "ack",
+        "acks",
+        "nack",
+        "nacks",
+        "utack",
+        "concept ack",
+        "approach ack",
+        "nit",
+        "review culture",
+        "review club"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core CONTRIBUTING.md",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Bitcoin Core PR Review Club",
+          "url": "https://bitcoincore.reviews"
+        }
+      ],
+      "body": "Bitcoin Core review uses a small vocabulary. Other Bitcoin projects borrowed pieces of it. Using the words precisely is part of being taken seriously.\n\n- **Concept ACK** — you agree the problem is real and the project should solve it. You are not saying the patch is correct.\n- **Approach ACK** — you agree with the design. You may still want code changes.\n- **ACK** plus a commit id — you reviewed the code at that commit and you believe it is correct and is a good change. Say what you did: read the diff, built it, ran a test.\n- **utACK** — untested ACK. You read the code and did not run it. Do not hide that.\n- **NACK** — you disagree. A NACK without a reason is noise. A reason can be a concrete bug, a worse design than an alternative, or a claim that the change should not happen at all.\n- **nit** — a non-blocking comment. Do not pretend a nit is a NACK, and do not ignore a real bug by calling it a nit.\n\nRules that keep the culture honest:\n\n- Do not ACK code you did not review. An ACK moves maintainers toward merge. False ACKs waste the scarce thing, which is attention.\n- Review comments should be specific: file, behavior, and what you expected instead.\n- Disagree with the change, not with the person. Bitcoin projects are blunt about code and still expect you to be fair.\n- Re-review after the author pushes. An ACK of an old commit does not cover a force-push. Say which commit you reviewed.\n- **Review is a contribution.** Bitcoin Core's review club (`bitcoincore.reviews`) exists because the merge bottleneck is review, not ideas. A careful review on someone else's pull request teaches you the codebase faster than a drive-by patch.\n\nLibrary projects (rust-bitcoin, BDK, LDK) use GitHub review more like other Rust projects, but you will still see Concept ACK. LND and Core Lightning expect tests and a reviewer who ran them. The principle travels even when the acronym does not: say what you checked.\n\nOSMA will help you write a review. It will not ACK a pull request for you.\n",
+      "quiz": [
+        {
+          "prompt": "Concept ACK means:",
+          "choices": [
+            "The code is correct and ready to merge",
+            "You agree with the goal of the change, not that the patch is right",
+            "You tested on mainnet",
+            "You are a maintainer"
+          ]
+        },
+        {
+          "prompt": "utACK means:",
+          "choices": [
+            "You reject the change",
+            "You read the change and did not test it",
+            "The pull request is merged",
+            "The patch changes consensus"
+          ]
+        }
+      ]
+    },
+    "testing-and-commits": {
+      "id": "testing-and-commits",
+      "path_id": "contribution-craft",
+      "title": "Testing and signed commits",
+      "order": 4,
+      "summary": "What to run, how to write a commit, and why signing matters here.",
+      "concepts": [
+        "testing",
+        "signed commit",
+        "commit message",
+        "regtest"
+      ],
+      "keywords": [
+        "test",
+        "tests",
+        "testing",
+        "signed commit",
+        "gpg",
+        "ssh signing",
+        "commit message",
+        "regtest",
+        "sign-off"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core developer notes",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md"
+        }
+      ],
+      "body": "These projects secure money. \"It compiles\" is not a test plan.\n\n**Bitcoin Core.** Unit tests are C++ and run through the build (`ctest` or the test binary). Functional tests are Python under `test/functional` and spin up regtest nodes. Regtest is a local network with relaxed difficulty so tests can mine blocks instantly. If you change node behavior, a functional test that fails before your fix and passes after it is the usual bar. Run the tests you touched, not a random subset you hope is related.\n\n**Rust projects** (rust-bitcoin, BDK, LDK, rust-miniscript). `cargo test` is the start. Also run `cargo fmt --check` and clippy if the project enables it. Feature flags matter. A test that passes only on the default features can hide a broken `no-std` or `serde` path. Read the CI config and run the same commands locally.\n\n**LND** uses `make check` and Go tests, plus integration tests for protocol behavior. **Core Lightning** uses `make check`. **BTCPay** uses `dotnet test`. The project guide in OSMA names the command. The CI file is the source of truth when they differ.\n\nCommit messages:\n\n- Subject line says the area and the why, not a novel. Bitcoin Core prefixes the subsystem: `wallet:`, `rpc:`, `net:`, `test:`, `doc:`.\n- The body explains the motivation, the approach, and the testing. Link the issue.\n- One logical change per commit when you can. Reviewers use `git range-diff` after a rebase. A fixup that quietly changes behavior is hostile.\n- Do not mix a drive-by reformat into a bugfix. It makes the diff unreadable.\n\n**Signed commits.** Bitcoin Core and several related projects expect contributors who can sign their work, especially anyone touching security-sensitive code. You can sign with GPG or with an SSH key (`git commit -S`, and `commit.gpgsign` if you want it every time). Signing does not prove the code is correct. It makes the history attributable, which matters when a bad patch has to be understood later. Do not paste a private key into a chat, including this one, to \"set up signing.\" Generate the key on your machine and follow the project's own notes.\n\nIf a maintainer asks you to squash and sign, do that as a separate push and say so. Do not sign a commit you do not understand.\n",
+      "quiz": [
+        {
+          "prompt": "A regtest functional test is useful because it:",
+          "choices": [
+            "Spends real bitcoin on mainnet",
+            "Runs a local node with easy mining so you can exercise behavior end to end",
+            "Replaces code review",
+            "Signs your commits automatically"
+          ]
+        },
+        {
+          "prompt": "A signed commit primarily gives reviewers:",
+          "choices": [
+            "Proof that the consensus change is desirable",
+            "Attribution: the commit was signed by a key the contributor controls",
+            "A higher block subsidy",
+            "An automatic ACK"
+          ]
+        }
+      ]
+    },
+    "pr-etiquette": {
+      "id": "pr-etiquette",
+      "path_id": "contribution-craft",
+      "title": "Pull request etiquette",
+      "order": 5,
+      "summary": "How to open a change that reviewers can actually review.",
+      "concepts": [
+        "pull request",
+        "pr etiquette",
+        "rebase",
+        "ci"
+      ],
+      "keywords": [
+        "pull request",
+        "etiquette",
+        "rebase",
+        "force-push",
+        "ci",
+        "draft",
+        "pr body",
+        "description"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "body": "A pull request is a request for someone's time. Write it that way.\n\n**Before you open it**\n\n- Search issues and pull requests. Duplicate work is the most common wasted week.\n- For anything that changes consensus, policy, the wire protocol, or a public API, talk first. A draft pull request can be the conversation, if the title says `draft` and the body asks a question instead of demanding a merge.\n- Keep the change small. A bugfix plus a rename plus a new feature is three reviews pretending to be one.\n\n**The description**\n\n- What is wrong or missing, in one paragraph a reviewer can check.\n- What you changed, at the level of behavior.\n- How you tested it, with the exact command.\n- What you did not do. Reviewers relax when the boundary is explicit.\n- User-facing changes need a release note if the project uses them.\n\n**During review**\n\n- Answer every comment. If you disagree, say why. Silence reads as stalled.\n- Bitcoin Core prefers a rebase onto master and no merge commits. Other projects say so in their docs. Do not mix merge commits into a rebase-based history.\n- Force-pushing is normal after review. Say what changed. Do not force-push over a conversation without a note, and do not force-push to erase a reviewer's inline comment without addressing it.\n- If CI fails, read the log. Do not ask reviewers to ignore a red build.\n- If you realize the approach is wrong, close the pull request and say what you learned. That is a success.\n\n**What not to do**\n\n- Do not open pull requests you cannot explain. If a tool wrote the patch, you still have to defend every line. Reviewers can tell when you cannot.\n- Do not ping maintainers the same day because nobody has replied. These projects have long queues. A week of silence is normal. A polite bump after the project's stated window is fine.\n- Do not expand the pull request with \"while I was here\" refactors.\n- Do not argue a NACK into an ACK by repetition. Address the reason or take the idea back to design.\n\nOSMA can plan the change and review the diff with you. You open the pull request, you sign the commits, and you show up for the comments.\n",
+      "quiz": [
+        {
+          "prompt": "A good pull request description includes:",
+          "choices": [
+            "Only the sentence `fixed it`",
+            "The motivation, the behavior change, and how you tested it",
+            "A request for an immediate ACK",
+            "Every file in the repository, listed"
+          ]
+        },
+        {
+          "prompt": "After you rebase and force-push, you should:",
+          "choices": [
+            "Assume old ACKs still apply",
+            "Comment on what changed so reviewers know what to re-read",
+            "Close the pull request immediately",
+            "Disable CI"
+          ]
+        }
+      ]
+    },
+    "where-to-talk": {
+      "id": "where-to-talk",
+      "path_id": "contribution-craft",
+      "title": "Mailing lists and IRC",
+      "order": 6,
+      "summary": "Where Bitcoin developers actually talk, and how not to show up.",
+      "concepts": [
+        "mailing list",
+        "irc",
+        "bitcoin-dev",
+        "libera"
+      ],
+      "keywords": [
+        "mailing list",
+        "irc",
+        "libera",
+        "bitcoin-dev",
+        "lightning-dev",
+        "#bitcoin-core-dev",
+        "forum"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core IRC channels",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Libera.Chat",
+          "url": "https://libera.chat"
+        }
+      ],
+      "body": "GitHub is not the only room. Bitcoin still uses mailing lists and IRC because the design conversations are older than a single pull request and need a stable archive.\n\n**Mailing lists**\n\n- **bitcoin-dev** is where protocol and consensus ideas are discussed. Do not post a drive-by implementation request there. Do post a design problem, a BIP draft, or a question that needs the people who have argued about this for years.\n- **lightning-dev** is the same idea for Lightning and the BOLTs.\n- Read the archives before you post. The question has often been answered, sometimes painfully.\n- Write like a letter: context, question, what you already tried. Plain text. No screenshots of an IDE as the entire argument.\n\n**IRC on Libera.Chat**\n\n- `#bitcoin-core-dev` and `#bitcoin-core-pr-reviews` are working channels for Bitcoin Core. `#bitcoin` is broader. Lightning work often sits in `#lightning-dev` and project channels.\n- Lurk first. Read the topic. Do not ask \"can I ask a question.\"\n- Paste logs and diffs on a paste site, not as a hundred lines into the channel.\n- The people there are not a help desk. A specific question (\"the functional test `wallet_basic.py` fails on this assertion, here is the commit\") gets a better answer than \"how do I bitcoin.\"\n- Conversations are public and logged by third parties. Do not put keys, exploits, or private user data in the channel.\n\n**Review club and project calls**\n\nBitcoin Core PR Review Club picks a pull request and walks through it on a schedule. Showing up prepared, having read the patch, is one of the best ways to become useful. Other projects have office hours or weekly calls listed in their docs. Use those instead of private messages to maintainers.\n\nIf you are unsure where a question belongs: a code defect in one repo goes to that repo's issue tracker. A protocol idea goes to the mailing list. A \"how do I build this\" question goes to the docs first, then the project channel.\n",
+      "quiz": [
+        {
+          "prompt": "bitcoin-dev is the right place for:",
+          "choices": [
+            "A private key you want checked",
+            "A protocol design discussion or BIP draft",
+            "Demanding a same-day review of an untested patch",
+            "Mempool contents from your node, pasted in full"
+          ]
+        },
+        {
+          "prompt": "Good IRC etiquette in `#bitcoin-core-dev` includes:",
+          "choices": [
+            "Lurking, reading the topic, and asking a specific question",
+            "Pasting your seed phrase so someone can debug a wallet",
+            "Pinging maintainers until they answer",
+            "Asking the channel to write your patch"
+          ]
+        }
+      ]
+    },
+    "planning-a-change": {
+      "id": "planning-a-change",
+      "path_id": "contribution-craft",
+      "title": "Planning a change",
+      "order": 7,
+      "summary": "From an issue to a patch you can defend, without skipping the design.",
+      "concepts": [
+        "contribution plan",
+        "issue",
+        "scope",
+        "reproduction"
+      ],
+      "keywords": [
+        "plan",
+        "planning",
+        "approach this issue",
+        "how should i contribute",
+        "scope",
+        "reproduction"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core contributing guide",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "body": "A contribution plan is a short document you could paste into a pull request. Write it before you write a lot of code.\n\n1. **Restate the issue in your own words.** If you cannot, you do not understand it yet. Quote the issue, then say what behavior should change and what must not change.\n2. **Reproduce it.** A bug without a failing test is a rumor. For a feature, name the smallest demonstration (a test, a regtest command, a unit test).\n3. **Find the code.** Three to seven files, not the whole repo. Mark which layer they are: consensus, policy, wallet, RPC, tests, docs.\n4. **Choose the smallest design.** Write the alternative you rejected and why. Reviewers trust a plan that shows a choice.\n5. **Name the tests** you will add or extend, and the command to run them.\n6. **Name the review risks.** Consensus? Wire compatibility? Wallet funds? Fee pinning? API stability? If any of those are yes, stop and ask on the issue, the mailing list, or IRC before you invest in the patch.\n7. **Commit shape.** One commit or a short stack. Subject lines. Whether you will sign them.\n8. **What you will not do.** Out of scope refactors, drive-by cleanups, unrelated issues you noticed.\n\nThen implement. If the plan breaks when you see the code, update the plan. The pull request body is the plan, edited to match what you actually did, plus the test output you actually got.\n\nOSMA's planning tool fetches the issue and the project's guide and drafts this outline. You still have to check the code and decide. Do not open the pull request until you can explain the diff without reading it line by line.\n",
+      "quiz": [
+        {
+          "prompt": "The first step in a contribution plan is to:",
+          "choices": [
+            "Open a pull request so the issue is reserved",
+            "Restate the problem and reproduce it, or name the demonstration you will add",
+            "Rewrite the subsystem",
+            "Request an ACK from a maintainer"
+          ]
+        },
+        {
+          "prompt": "If the change touches consensus or the wire protocol, you should:",
+          "choices": [
+            "Ship it as a surprise pull request for speed",
+            "Discuss the design in public before investing in a large patch",
+            "Hide the behavior change in a refactor commit",
+            "Skip tests so the diff stays small"
+          ]
+        }
+      ]
+    },
+    "reviewing-a-pr": {
+      "id": "reviewing-a-pr",
+      "path_id": "contribution-craft",
+      "title": "Reviewing a pull request",
+      "order": 8,
+      "summary": "A repeatable way to review Bitcoin project diffs.",
+      "concepts": [
+        "code review",
+        "diff",
+        "checklist"
+      ],
+      "keywords": [
+        "review a pr",
+        "review this",
+        "code review",
+        "diff review",
+        "how to review"
+      ],
+      "sources": [
+        {
+          "title": "Bitcoin Core PR Review Club",
+          "url": "https://bitcoincore.reviews"
+        }
+      ],
+      "body": "Review is a skill you can practice on other people's pull requests before you have a large one of your own.\n\nA review pass that works in these projects:\n\n1. **Read the motivation** in the pull request body and the linked issue. Decide concept first. If you disagree with the goal, say Concept NACK or \"I do not understand the goal\" and stop. Do not line-edit a change you think should not exist.\n2. **Read the test changes before the production code.** The tests tell you what the author thinks the behavior is. Missing tests are a review comment.\n3. **Read the diff once for structure.** Is it one change? Are there unrelated edits? Is the commit message accurate?\n4. **Read it again for the layer it touches.** Consensus and script: assume you are wrong and check the spec. Mempool policy: ask who gets relayed and who gets pinned. Wallet: ask about change, fees, and reorgs. RPC: ask about help text, errors, and compatibility. Lightning: ask which BOLT section, which commitment, and what the peer does if you are weird.\n5. **Run the tests** if you can. If you cannot, say so. utACK is allowed. Pretending is not.\n6. **Write the review** as comments a stranger can act on. Quote the behavior. Suggest the alternative. Mark nits as nits.\n7. **Leave a summary.** Concept ACK, Approach ACK, ACK with the commit you reviewed, or NACK with the reason. OSMA will not choose one of these for you.\n\nThings that should slow you down:\n\n- A silent behavior change in a refactor.\n- New integer conversions around amounts (satoshis vs BTC, weight vs vsize).\n- Error paths that swallow a failed signature or a failed peer read.\n- Tests that mock away the function they claim to test.\n- A pull request the author cannot explain. You may still review it. You should not ACK it out of politeness.\n\nGood first reviews in Bitcoin Core are often documentation, tests, and RPC changes. In Rust projects they are API docs, edge-case tests, and fuzz targets. Start there. Leave the subsidy schedule alone.\n",
+      "quiz": [
+        {
+          "prompt": "When reviewing, you should read tests early because:",
+          "choices": [
+            "Tests are shorter and can be skipped after a glance",
+            "They state the behavior the author believes they changed",
+            "CI ignores production code",
+            "Maintainers only read tests"
+          ]
+        },
+        {
+          "prompt": "OSMA's rule about ACK is:",
+          "choices": [
+            "The mentor ACKs once the diff looks short",
+            "Only a human who reviewed that commit should ACK it",
+            "ACK and Concept ACK are interchangeable",
+            "A NACK does not need a reason"
+          ]
+        }
+      ]
+    }
+  },
+  "quizzes": {
+    "start-bitcoin-basics": [
+      {
+        "prompt": "What does a Bitcoin full node treat as the spendable coins?",
+        "choices": [
+          "An account balance stored per address by miners",
+          "Unspent transaction outputs identified by outpoint",
+          "The Lightning channel balance only",
+          "A SQL row in the wallet database"
+        ],
+        "answer": 1,
+        "explanation": "The protocol tracks UTXOs. A wallet balance is a sum of those outputs, not a separate ledger."
+      },
+      {
+        "prompt": "Relay policy and consensus rules are:",
+        "choices": [
+          "The same thing under two names",
+          "Different: policy is what a node forwards; consensus is what makes a block valid",
+          "Only relevant to miners",
+          "Defined by Lightning BOLTs"
+        ],
+        "answer": 1,
+        "explanation": "A transaction can be valid under consensus and still not relayed under a node's policy. Patches must not mix the two."
+      }
+    ],
+    "start-build-bitcoin-core": [
+      {
+        "prompt": "The current Unix build entry point in Bitcoin Core is:",
+        "choices": [
+          "./autogen.sh && ./configure && make",
+          "cmake -B build && cmake --build build",
+          "cargo build --release",
+          "go install ./..."
+        ],
+        "answer": 1,
+        "explanation": "doc/build-unix.md documents CMake: cmake -B build, then cmake --build build."
+      },
+      {
+        "prompt": "Before opening a Bitcoin Core pull request, CONTRIBUTING.md asks you to:",
+        "choices": [
+          "Skip tests if the change is a comment",
+          "Learn the build system and how to run unit, functional, and fuzz tests",
+          "Open the pull request from the master branch of bitcoin/bitcoin",
+          "Email the patch only to a maintainer"
+        ],
+        "answer": 1,
+        "explanation": "The contributing guide says to familiarize yourself with the build system and tests before contributing."
+      }
+    ],
+    "start-good-first-issues": [
+      {
+        "prompt": "Bitcoin Core's current contributing guide tells newcomers that the most effective way to start is:",
+        "choices": [
+          "Opening a consensus pull request",
+          "In-depth reviewing and testing of existing work",
+          "Rewriting the README in another language without review",
+          "Waiting until a good first issue label appears"
+        ],
+        "answer": 1,
+        "explanation": "CONTRIBUTING.md says reviewing and testing are the bottleneck and teach more than opening pull requests."
+      },
+      {
+        "prompt": "A GitHub 'good first issue' label means:",
+        "choices": [
+          "The change is safe to merge without tests",
+          "A hint that the task may be smaller, which you still have to verify",
+          "That only first-time contributors may comment",
+          "That the issue is assigned to you"
+        ],
+        "answer": 1,
+        "explanation": "Labels help discovery. You still read the issue, check assignment, and confirm you can build and test."
+      }
+    ],
+    "start-bitcoin-core-pr": [
+      {
+        "prompt": "A Bitcoin Core pull request title should:",
+        "choices": [
+          "Start with the author's GitHub username",
+          "Be prefixed with the area, such as doc: or test:",
+          "Include @mentions of maintainers",
+          "Always start with consensus: so it is noticed"
+        ],
+        "answer": 1,
+        "explanation": "CONTRIBUTING.md lists area prefixes such as consensus, doc, rpc, wallet, test, and build."
+      },
+      {
+        "prompt": "If you used an AI tool while preparing a Bitcoin Core change, you must:",
+        "choices": [
+          "List the model as a commit co-author",
+          "Understand and explain the work in your own words, and not paste AI replies to reviewers",
+          "Skip tests because the model already checked the code",
+          "Open the pull request from an autonomous agent account"
+        ],
+        "answer": 1,
+        "explanation": "The AI policy requires a human author who understands the change and writes review replies themselves."
+      }
+    ],
+    "start-lightning-contribution": [
+      {
+        "prompt": "LND's contribution guidelines tell new contributors to start with:",
+        "choices": [
+          "A large refactor of htlcswitch",
+          "Issue triage and pull-request review",
+          "Changing mainnet fee policy",
+          "Opening several typo pull requests"
+        ],
+        "answer": 1,
+        "explanation": "The guidelines say new contributors should start with triage and reviews, and that trivial pull requests waste maintainer time."
+      },
+      {
+        "prompt": "LDK's contributing guide asks that each commit:",
+        "choices": [
+          "Mix formatting and behaviour so the diff is shorter",
+          "Compile and pass tests on its own",
+          "Skip rustfmt until merge",
+          "Change the BOLTs if a test fails"
+        ],
+        "answer": 1,
+        "explanation": "The guide says each commit should compile and pass tests so tools such as git bisect keep working."
+      }
+    ],
+    "start-reviewing-prs": [
+      {
+        "prompt": "On Bitcoin Core, an ACK should name:",
+        "choices": [
+          "Only the pull request number",
+          "The commit you reviewed, and how you reviewed it",
+          "The author's username and nothing else",
+          "A promise to merge"
+        ],
+        "answer": 1,
+        "explanation": "CONTRIBUTING.md says a code review begins with ACK BRANCH_COMMIT and a description of how the review was done."
+      },
+      {
+        "prompt": "If you did not run the tests, your review should:",
+        "choices": [
+          "Claim you tested the code so the review looks stronger",
+          "Say that you reviewed the code and did not test it",
+          "Stay silent about testing",
+          "Ask OSMA to ACK the diff"
+        ],
+        "answer": 1,
+        "explanation": "Bitcoin Core review language distinguishes 'I have tested the code' from 'I have not tested the code, but I have reviewed it'."
+      }
+    ],
+    "utxos": [
+      {
+        "prompt": "What does a Bitcoin transaction consume?",
+        "choices": [
+          "A global account balance stored by miners",
+          "Specific unspent outputs identified by outpoint",
+          "The recipient's public key hash only",
+          "A mempool entry chosen by the sender"
+        ],
+        "answer": 1,
+        "explanation": "Inputs spend existing UTXOs by outpoint (txid and vout). There is no global account balance in the protocol."
+      },
+      {
+        "prompt": "Where is the transaction fee stored?",
+        "choices": [
+          "In a dedicated fee field on every output",
+          "It is implied: input value minus output value",
+          "In the block header",
+          "Only inside the Lightning commitment transaction"
+        ],
+        "answer": 1,
+        "explanation": "The fee is the leftover value not assigned to an output. Forgetting a change output donates that leftover to miners."
+      },
+      {
+        "prompt": "A change output is:",
+        "choices": [
+          "An output that pays the leftover value back to the sender's wallet",
+          "A rewrite of an earlier confirmed transaction",
+          "The miner subsidy",
+          "Required by consensus on every transaction"
+        ],
+        "answer": 0,
+        "explanation": "Change is a wallet construction so the unspent remainder is not consumed as fee. Consensus does not require it."
+      }
+    ],
+    "transactions": [
+      {
+        "prompt": "Why does the txid exclude the witness?",
+        "choices": [
+          "So miners can compress blocks",
+          "So changing the witness does not change the transaction id",
+          "Because witness data is not hashed by SHA-256",
+          "So locktime can be edited after broadcast"
+        ],
+        "answer": 1,
+        "explanation": "Segwit puts the witness outside the txid hash. That stops third-party malleation of the id, which Lightning depends on."
+      },
+      {
+        "prompt": "A PSBT is mainly used to:",
+        "choices": [
+          "Replace the peer-to-peer protocol",
+          "Coordinate signing of a transaction across wallets and devices",
+          "Store the UTXO set on disk",
+          "Announce a block header"
+        ],
+        "answer": 1,
+        "explanation": "Partially Signed Bitcoin Transactions are the standard handoff format for unsigned or partly signed transactions."
+      }
+    ],
+    "scripts": [
+      {
+        "prompt": "A P2TR output (`bc1p`) can be spent by:",
+        "choices": [
+          "Only a legacy scriptSig",
+          "A key-path Schnorr signature, or a revealed script path",
+          "Any miner, without a signature",
+          "The mempool, automatically after 100 blocks"
+        ],
+        "answer": 1,
+        "explanation": "Taproot commits to an internal key and an optional tree of scripts. The spend is either the key path or one script leaf."
+      },
+      {
+        "prompt": "Miniscript is useful because it:",
+        "choices": [
+          "Lets you analyze and compose Script policies instead of raw opcodes",
+          "Removes the need for signatures",
+          "Is a replacement for the peer-to-peer network",
+          "Sets the block subsidy"
+        ],
+        "answer": 0,
+        "explanation": "Miniscript is a structured Script fragment language with known properties (satisfaction, malleability, cost)."
+      }
+    ],
+    "blocks": [
+      {
+        "prompt": "What does proof of work commit to?",
+        "choices": [
+          "Only the coinbase subsidy",
+          "The block header, which includes the merkle root of transaction ids",
+          "Every peer's mempool",
+          "The miner's domain name"
+        ],
+        "answer": 1,
+        "explanation": "The hash covers the header. The merkle root inside the header commits to the txids."
+      },
+      {
+        "prompt": "The block subsidy:",
+        "choices": [
+          "Is chosen by each miner independently",
+          "Follows a consensus schedule and halves every 210,000 blocks",
+          "Is paid through Lightning invoices",
+          "Is reset whenever the mempool is empty"
+        ],
+        "answer": 1,
+        "explanation": "The maximum new coins in a coinbase are determined by height. Fees are extra. This is consensus, not policy."
+      }
+    ],
+    "consensus": [
+      {
+        "prompt": "Which statement is true?",
+        "choices": [
+          "Mempool policy and consensus are the same thing",
+          "Consensus is what nodes must agree on to stay on one chain; policy is local relay and mining preference",
+          "A merged pull request immediately changes the network's consensus rules",
+          "Only miners validate scripts"
+        ],
+        "answer": 1,
+        "explanation": "Full nodes enforce consensus independently. Policy can differ without splitting the chain. Merging code does not activate a rule by itself."
+      },
+      {
+        "prompt": "A soft fork is best described as:",
+        "choices": [
+          "A tightening of rules that old nodes can still accept if it is constructed carefully",
+          "Any change to a wallet label",
+          "Deleting the mempool",
+          "A hard cutover where old nodes reject new blocks on purpose"
+        ],
+        "answer": 0,
+        "explanation": "Soft forks restrict the set of valid blocks. They are still consensus changes and need careful review."
+      }
+    ],
+    "p2p": [
+      {
+        "prompt": "Why does a node re-validate data from peers?",
+        "choices": [
+          "Peers are trusted miners",
+          "Peers are untrusted and can lie or omit data",
+          "The mempool is consensus",
+          "Validation only happens on the miner who found the block"
+        ],
+        "answer": 1,
+        "explanation": "The protocol assumes peers are hostile or broken. Local consensus checks are the source of truth."
+      },
+      {
+        "prompt": "Compact blocks (BIP 152) exist to:",
+        "choices": [
+          "Raise the block subsidy",
+          "Send a short sketch so a node can rebuild a block from transactions it already has",
+          "Replace script verification",
+          "Remove the need for a merkle root"
+        ],
+        "answer": 1,
+        "explanation": "Most transactions in a new block are already in the receiver's mempool, so the peer sends a compact encoding instead of the full block."
+      }
+    ],
+    "mempool": [
+      {
+        "prompt": "Two honest nodes can have different mempools because:",
+        "choices": [
+          "The mempool is a consensus rule and one of them is on a fork",
+          "Mempool contents are local policy, not a single global set",
+          "UTXOs are optional",
+          "Only miners are allowed to store transactions"
+        ],
+        "answer": 1,
+        "explanation": "Policy and propagation timing differ. Agreement is required on confirmed blocks, not on the set of unconfirmed transactions."
+      },
+      {
+        "prompt": "Opt-in RBF allows:",
+        "choices": [
+          "A replacement transaction that spends the same inputs and pays a sufficient fee",
+          "Editing a confirmed block",
+          "Spending the same output twice inside one block",
+          "Removing the need for a signature"
+        ],
+        "answer": 0,
+        "explanation": "BIP 125 replacement is a policy rule for unconfirmed transactions that signaled replaceability. It does not rewrite confirmed history."
+      }
+    ],
+    "bips": [
+      {
+        "prompt": "Merging a BIP means:",
+        "choices": [
+          "The network has activated a new consensus rule",
+          "A design document was accepted into the BIP repository, not that nodes enforce it",
+          "Miners must upgrade within one retarget period",
+          "Bitcoin Core will reject blocks that ignore it the next day"
+        ],
+        "answer": 1,
+        "explanation": "A BIP is a specification document. Activation still depends on implementation, review, and what nodes actually run."
+      },
+      {
+        "prompt": "Where do Bitcoin protocol ideas usually get discussed before code?",
+        "choices": [
+          "Only in a private chat with one maintainer",
+          "On the bitcoin-dev mailing list and in the relevant project forums",
+          "By force-pushing to master",
+          "Inside the mempool"
+        ],
+        "answer": 1,
+        "explanation": "Protocol changes are public design discussions. A surprise pull request is a bad way to start one."
+      }
+    ],
+    "lightning-channels": [
+      {
+        "prompt": "A Lightning channel's bitcoin is locked by:",
+        "choices": [
+          "An account balance on a Lightning server",
+          "A Bitcoin funding output that the peers update with off-chain commitment transactions",
+          "The mempool policy of a single miner",
+          "A BIP that replaces proof of work"
+        ],
+        "answer": 1,
+        "explanation": "The funding transaction is on-chain. Balance updates are commitment transactions that could be broadcast but usually are not."
+      },
+      {
+        "prompt": "A penalty (justice) transaction exists so that:",
+        "choices": [
+          "Miners can claim every HTLC",
+          "An honest peer can take funds if the other broadcasts a revoked commitment",
+          "The mempool can drop dust",
+          "Watchtowers can mine blocks"
+        ],
+        "answer": 1,
+        "explanation": "Revocation is what makes old commitment transactions unsafe to broadcast. Someone must be online, or a watchtower must be, to use it."
+      }
+    ],
+    "lightning-network": [
+      {
+        "prompt": "An intermediate Lightning node can typically see:",
+        "choices": [
+          "The full invoice and the sender's xpub",
+          "Its own forwarding instructions, not the entire route unwrapped",
+          "The Bitcoin mempool of every peer",
+          "The preimage before the receiver releases it"
+        ],
+        "answer": 1,
+        "explanation": "Onion routing gives each hop only its layer. Nodes still learn amounts and timing of payments they forward."
+      },
+      {
+        "prompt": "A BOLT 11 invoice commits to a payment hash so that:",
+        "choices": [
+          "Any hop can settle the HTLC without a secret",
+          "The receiver can claim the funds by revealing the preimage, and forwarders can verify it",
+          "The funding transaction does not need signatures",
+          "The channel never needs an on-chain close"
+        ],
+        "answer": 1,
+        "explanation": "The hash locks every HTLC on the path. The preimage is the proof that lets each hop claim the outgoing HTLC."
+      }
+    ],
+    "lightning-implementations": [
+      {
+        "prompt": "LDK differs from LND in that LDK is:",
+        "choices": [
+          "A specification repository with no code",
+          "A Rust library you embed, not a standalone daemon",
+          "The only implementation allowed to open channels",
+          "A replacement for Bitcoin consensus"
+        ],
+        "answer": 1,
+        "explanation": "LDK implements Lightning logic as a library. The host application supplies chain data, persistence, keys, and I/O."
+      },
+      {
+        "prompt": "A BOLT change should be treated as:",
+        "choices": [
+          "A private patch to one daemon",
+          "A spec change that other implementations have to be able to follow",
+          "A mempool policy tweak",
+          "An automatic hard fork"
+        ],
+        "answer": 1,
+        "explanation": "BOLTs are the interoperability contract. One implementation merging a behavior does not define the network."
+      }
+    ],
+    "project-maps": [
+      {
+        "prompt": "BDK is best described as:",
+        "choices": [
+          "A replacement consensus implementation",
+          "A wallet library for descriptors, chain state, and PSBTs",
+          "The Lightning specification",
+          "A mining pool"
+        ],
+        "answer": 1,
+        "explanation": "BDK helps applications build and sign wallet transactions. It is not a full node and it does not define consensus."
+      },
+      {
+        "prompt": "libsecp256k1 changes should be treated as:",
+        "choices": [
+          "Beginner-friendly typo fixes in the elliptic-curve implementation",
+          "Specialist cryptographic work with a high review bar",
+          "Lightning invoice formatting",
+          "Mempool eviction policy"
+        ],
+        "answer": 1,
+        "explanation": "The library is consensus-critical cryptography. New contributors should read and test, not rewrite formulas."
+      }
+    ],
+    "reading-a-codebase": [
+      {
+        "prompt": "A practical way to start reading Bitcoin Core is to:",
+        "choices": [
+          "Rewrite `validation.cpp` from scratch",
+          "Follow one RPC or one functional test through the code it calls",
+          "Memorize every file in `src/` in alphabetical order",
+          "Ignore tests until the patch is written"
+        ],
+        "answer": 1,
+        "explanation": "One behavior, starting from the test or the RPC, keeps the reading bounded and checkable."
+      },
+      {
+        "prompt": "Before deleting a surprising line, you should:",
+        "choices": [
+          "Assume it is dead code",
+          "Read `git blame` and `git log -p` for that line",
+          "Open a pull request titled `cleanup`",
+          "Disable the unit test that mentions it"
+        ],
+        "answer": 1,
+        "explanation": "Strange code in consensus and wallet paths is often a pinned bugfix. History says why it is there."
+      }
+    ],
+    "review-culture": [
+      {
+        "prompt": "Concept ACK means:",
+        "choices": [
+          "The code is correct and ready to merge",
+          "You agree with the goal of the change, not that the patch is right",
+          "You tested on mainnet",
+          "You are a maintainer"
+        ],
+        "answer": 1,
+        "explanation": "Concept ACK is about the idea. Code review is a separate step, usually written as ACK plus a commit."
+      },
+      {
+        "prompt": "utACK means:",
+        "choices": [
+          "You reject the change",
+          "You read the change and did not test it",
+          "The pull request is merged",
+          "The patch changes consensus"
+        ],
+        "answer": 1,
+        "explanation": "utACK is an untested acknowledgement. Hiding that you did not run the tests is worse than saying so."
+      }
+    ],
+    "testing-and-commits": [
+      {
+        "prompt": "A regtest functional test is useful because it:",
+        "choices": [
+          "Spends real bitcoin on mainnet",
+          "Runs a local node with easy mining so you can exercise behavior end to end",
+          "Replaces code review",
+          "Signs your commits automatically"
+        ],
+        "answer": 1,
+        "explanation": "Regtest is a private network for tests. Functional tests talk to a real binary and check behavior, not just a single function."
+      },
+      {
+        "prompt": "A signed commit primarily gives reviewers:",
+        "choices": [
+          "Proof that the consensus change is desirable",
+          "Attribution: the commit was signed by a key the contributor controls",
+          "A higher block subsidy",
+          "An automatic ACK"
+        ],
+        "answer": 1,
+        "explanation": "Signatures bind history to a key. They are not a substitute for tests or review."
+      }
+    ],
+    "pr-etiquette": [
+      {
+        "prompt": "A good pull request description includes:",
+        "choices": [
+          "Only the sentence `fixed it`",
+          "The motivation, the behavior change, and how you tested it",
+          "A request for an immediate ACK",
+          "Every file in the repository, listed"
+        ],
+        "answer": 1,
+        "explanation": "Reviewers need the why, the what, and the test command. They should not have to reconstruct your intent from the diff."
+      },
+      {
+        "prompt": "After you rebase and force-push, you should:",
+        "choices": [
+          "Assume old ACKs still apply",
+          "Comment on what changed so reviewers know what to re-read",
+          "Close the pull request immediately",
+          "Disable CI"
+        ],
+        "answer": 1,
+        "explanation": "An ACK is tied to a commit. A new push needs a note, and reviewers re-check the new range."
+      }
+    ],
+    "where-to-talk": [
+      {
+        "prompt": "bitcoin-dev is the right place for:",
+        "choices": [
+          "A private key you want checked",
+          "A protocol design discussion or BIP draft",
+          "Demanding a same-day review of an untested patch",
+          "Mempool contents from your node, pasted in full"
+        ],
+        "answer": 1,
+        "explanation": "The list is for design. Implementation nits belong on the pull request. Secrets belong nowhere public."
+      },
+      {
+        "prompt": "Good IRC etiquette in `#bitcoin-core-dev` includes:",
+        "choices": [
+          "Lurking, reading the topic, and asking a specific question",
+          "Pasting your seed phrase so someone can debug a wallet",
+          "Pinging maintainers until they answer",
+          "Asking the channel to write your patch"
+        ],
+        "answer": 0,
+        "explanation": "The channel is a workplace. Specific questions are welcome. Secrets and demands are not."
+      }
+    ],
+    "planning-a-change": [
+      {
+        "prompt": "The first step in a contribution plan is to:",
+        "choices": [
+          "Open a pull request so the issue is reserved",
+          "Restate the problem and reproduce it, or name the demonstration you will add",
+          "Rewrite the subsystem",
+          "Request an ACK from a maintainer"
+        ],
+        "answer": 1,
+        "explanation": "Understanding and reproduction come before code. A pull request is the end of the plan, not the start."
+      },
+      {
+        "prompt": "If the change touches consensus or the wire protocol, you should:",
+        "choices": [
+          "Ship it as a surprise pull request for speed",
+          "Discuss the design in public before investing in a large patch",
+          "Hide the behavior change in a refactor commit",
+          "Skip tests so the diff stays small"
+        ],
+        "answer": 1,
+        "explanation": "High-impact changes are design conversations first. A patch is how you implement an agreed approach."
+      }
+    ],
+    "reviewing-a-pr": [
+      {
+        "prompt": "When reviewing, you should read tests early because:",
+        "choices": [
+          "Tests are shorter and can be skipped after a glance",
+          "They state the behavior the author believes they changed",
+          "CI ignores production code",
+          "Maintainers only read tests"
+        ],
+        "answer": 1,
+        "explanation": "The test diff is the author's claim about behavior. Review it against the code, and notice claims that have no test."
+      },
+      {
+        "prompt": "OSMA's rule about ACK is:",
+        "choices": [
+          "The mentor ACKs once the diff looks short",
+          "Only a human who reviewed that commit should ACK it",
+          "ACK and Concept ACK are interchangeable",
+          "A NACK does not need a reason"
+        ],
+        "answer": 1,
+        "explanation": "ACK is a claim that a person reviewed a specific commit. The mentor can coach the review. It does not stand in for the reviewer."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "bdk",
+      "name": "BDK",
+      "owner": "bitcoindevkit",
+      "repo": "bdk",
+      "language": "Rust",
+      "difficulty": "intermediate",
+      "summary": "Bitcoin Dev Kit, a wallet library: descriptors, chain data, coin selection, and PSBT.",
+      "tags": [
+        "wallet",
+        "descriptors",
+        "psbt",
+        "library"
+      ],
+      "html_url": "https://github.com/bitcoindevkit/bdk"
+    },
+    {
+      "slug": "bitcoin-core",
+      "name": "Bitcoin Core",
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "The full-node implementation that validates the Bitcoin chain, relays transactions, and ships a wallet and RPC server.",
+      "tags": [
+        "consensus",
+        "p2p",
+        "mempool",
+        "wallet",
+        "full node"
+      ],
+      "html_url": "https://github.com/bitcoin/bitcoin"
+    },
+    {
+      "slug": "btcpay",
+      "name": "BTCPay Server",
+      "owner": "btcpayserver",
+      "repo": "btcpayserver",
+      "language": "C#",
+      "difficulty": "beginner-friendly",
+      "summary": "A self-hosted Bitcoin payment processor. Often a practical first contribution.",
+      "tags": [
+        "payments",
+        "application",
+        "merchant"
+      ],
+      "html_url": "https://github.com/btcpayserver/btcpayserver"
+    },
+    {
+      "slug": "core-lightning",
+      "name": "Core Lightning",
+      "owner": "ElementsProject",
+      "repo": "lightning",
+      "language": "C",
+      "difficulty": "intermediate",
+      "summary": "Core Lightning (CLN), a C Lightning daemon with a modular process model and plugins.",
+      "tags": [
+        "lightning",
+        "daemon",
+        "plugins"
+      ],
+      "html_url": "https://github.com/ElementsProject/lightning"
+    },
+    {
+      "slug": "ldk",
+      "name": "LDK",
+      "owner": "lightningdevkit",
+      "repo": "rust-lightning",
+      "language": "Rust",
+      "difficulty": "advanced",
+      "summary": "Lightning Dev Kit, a Rust library that implements Lightning channel and payment logic for embedding in wallets.",
+      "tags": [
+        "lightning",
+        "library",
+        "channels"
+      ],
+      "html_url": "https://github.com/lightningdevkit/rust-lightning"
+    },
+    {
+      "slug": "secp256k1",
+      "name": "libsecp256k1",
+      "owner": "bitcoin-core",
+      "repo": "secp256k1",
+      "language": "C",
+      "difficulty": "advanced",
+      "summary": "The optimized secp256k1 library used by Bitcoin for ECDSA and Schnorr signatures.",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "library"
+      ],
+      "html_url": "https://github.com/bitcoin-core/secp256k1"
+    },
+    {
+      "slug": "bolts",
+      "name": "Lightning BOLTs",
+      "owner": "lightning",
+      "repo": "bolts",
+      "language": "Markdown",
+      "difficulty": "intermediate",
+      "summary": "The Basis of Lightning Technology: the Lightning specification.",
+      "tags": [
+        "lightning",
+        "specification"
+      ],
+      "html_url": "https://github.com/lightning/bolts"
+    },
+    {
+      "slug": "lnd",
+      "name": "LND",
+      "owner": "lightningnetwork",
+      "repo": "lnd",
+      "language": "Go",
+      "difficulty": "intermediate",
+      "summary": "Lightning Network Daemon, a widely deployed Go implementation with a gRPC API.",
+      "tags": [
+        "lightning",
+        "daemon",
+        "grpc"
+      ],
+      "html_url": "https://github.com/lightningnetwork/lnd"
+    },
+    {
+      "slug": "rust-bitcoin",
+      "name": "rust-bitcoin",
+      "owner": "rust-bitcoin",
+      "repo": "rust-bitcoin",
+      "language": "Rust",
+      "difficulty": "intermediate",
+      "summary": "Rust primitives for Bitcoin: transactions, blocks, addresses, and consensus encoding.",
+      "tags": [
+        "library",
+        "consensus encoding",
+        "rust"
+      ],
+      "html_url": "https://github.com/rust-bitcoin/rust-bitcoin"
+    },
+    {
+      "slug": "rust-miniscript",
+      "name": "rust-miniscript",
+      "owner": "rust-bitcoin",
+      "repo": "rust-miniscript",
+      "language": "Rust",
+      "difficulty": "advanced",
+      "summary": "A Rust implementation of Miniscript: structured Bitcoin Scripts you can analyze and compile.",
+      "tags": [
+        "miniscript",
+        "script",
+        "library"
+      ],
+      "html_url": "https://github.com/rust-bitcoin/rust-miniscript"
+    }
+  ],
+  "project_guides": {
+    "bitcoin-core": {
+      "slug": "bitcoin-core",
+      "name": "Bitcoin Core",
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "Setup guide for Bitcoin Core",
+      "tags": [
+        "consensus",
+        "p2p",
+        "mempool",
+        "wallet",
+        "full node"
+      ],
+      "aliases": [
+        "bitcoin core",
+        "bitcoind",
+        "bitcoin/bitcoin",
+        "core"
+      ],
+      "issue_labels": [
+        "good first issue",
+        "help wanted"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/bitcoin/bitcoin"
+        },
+        {
+          "title": "Contributing",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md"
+        },
+        {
+          "title": "Unix build",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/build-unix.md"
+        },
+        {
+          "title": "Developer notes",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md"
+        },
+        {
+          "title": "PR Review Club",
+          "url": "https://bitcoincore.reviews"
+        },
+        {
+          "title": "AI policy",
+          "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/AI_POLICY.md"
+        }
+      ],
+      "prerequisites": [
+        "A C++ toolchain, CMake, Python 3, and the libraries listed in doc/build-unix.md (Boost is required; SQLite is required for the wallet).",
+        "Git, and a way to sign commits if you will touch code (GPG or SSH signing)."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/bitcoin/bitcoin.git && cd bitcoin",
+        "Read doc/build-unix.md and install the dependency packages for your OS. The list changes; do not skip this file.",
+        "cmake -B build",
+        "cmake --build build -j$(nproc)",
+        "The binaries land under build/bin (bitcoind, bitcoin-cli, bitcoin-qt if you built the GUI)."
+      ],
+      "test_steps": [
+        "ctest --test-dir build --output-on-failure",
+        "Run one functional test while you are learning, for example: build/test/functional/test_runner.py wallet_basic.py",
+        "Match the CI scripts under .github/ and ci/ when a reviewer says to run what CI runs."
+      ],
+      "contributing": [
+        "Read CONTRIBUTING.md and doc/developer-notes.md before opening a pull request.",
+        "Review is the scarce resource. PR Review Club and reviewing an existing pull request are the best on-ramp. The good first issue label was removed from bitcoin/bitcoin; do not wait for it. Do not start with consensus changes.",
+        "Read doc/AI_POLICY.md. You must understand and explain your own change. Do not paste AI replies to reviewers.",
+        "Prefer a rebase workflow. No merge commits. Prefix commit subjects with the subsystem (wallet:, rpc:, net:, test:, doc:).",
+        "Discuss non-trivial ideas on the issue, in #bitcoin-core-dev on Libera.Chat, or on the bitcoin-dev mailing list before writing a large patch.",
+        "ACK means you reviewed that commit. Concept ACK is not a code review."
+      ],
+      "code_map": [
+        {
+          "path": "src/validation.cpp",
+          "why": "Connecting blocks and transactions to the chainstate."
+        },
+        {
+          "path": "src/net_processing.cpp",
+          "why": "Peer message handling. Large and stateful."
+        },
+        {
+          "path": "src/net.cpp",
+          "why": "Connections and sockets."
+        },
+        {
+          "path": "src/txmempool.cpp",
+          "why": "The node's unconfirmed-transaction set."
+        },
+        {
+          "path": "src/policy/",
+          "why": "Relay and mempool policy, which is not consensus."
+        },
+        {
+          "path": "src/script/interpreter.cpp",
+          "why": "Script verification."
+        },
+        {
+          "path": "src/wallet/",
+          "why": "Wallet. Not the consensus engine."
+        },
+        {
+          "path": "src/rpc/",
+          "why": "RPC methods and help text."
+        },
+        {
+          "path": "test/functional/",
+          "why": "Python tests against a regtest node."
+        },
+        {
+          "path": "doc/developer-notes.md",
+          "why": "Coding, testing, and review expectations."
+        }
+      ],
+      "review_notes": [
+        "Use Concept ACK, Approach ACK, ACK <commit>, utACK, NACK, and nit in their precise senses.",
+        "Say which commit you reviewed and whether you ran tests.",
+        "Flag anything that mixes consensus and policy.",
+        "Functional tests in test/functional are expected for node behavior.",
+        "Watch integer conversions around amounts, weights, and sizes."
+      ],
+      "html_url": "https://github.com/bitcoin/bitcoin"
+    },
+    "secp256k1": {
+      "slug": "secp256k1",
+      "name": "libsecp256k1",
+      "owner": "bitcoin-core",
+      "repo": "secp256k1",
+      "language": "C",
+      "difficulty": "advanced",
+      "summary": "Setup guide for libsecp256k1",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "library"
+      ],
+      "aliases": [
+        "secp256k1",
+        "libsecp256k1",
+        "secp"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/bitcoin-core/secp256k1"
+        },
+        {
+          "title": "README",
+          "url": "https://github.com/bitcoin-core/secp256k1/blob/master/README.md"
+        }
+      ],
+      "prerequisites": [
+        "A C toolchain, CMake, and the project's listed test dependencies.",
+        "Comfort reading constant-time cryptographic code. Do not start by changing the field arithmetic."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/bitcoin-core/secp256k1.git && cd secp256k1",
+        "Read README.md for the current build flags.",
+        "cmake -B build",
+        "cmake --build build -j$(nproc)"
+      ],
+      "test_steps": [
+        "ctest --test-dir build --output-on-failure",
+        "Run the tests the README names before you touch a module."
+      ],
+      "contributing": [
+        "This library is consensus-critical. Documentation, tests, and build fixes are the right first contributions.",
+        "Do not submit unreviewed cryptographic 'optimizations'. Constant-time behavior is part of correctness.",
+        "Coordinate with Bitcoin Core when a change affects consensus signing behavior."
+      ],
+      "code_map": [
+        {
+          "path": "src/secp256k1.c",
+          "why": "The public API implementation."
+        },
+        {
+          "path": "include/",
+          "why": "The headers callers (including Bitcoin Core) compile against."
+        },
+        {
+          "path": "src/modules/",
+          "why": "Optional modules such as Schnorr (extrakeys, schnorrsig) and ECDH."
+        }
+      ],
+      "review_notes": [
+        "Ask whether a change can vary secret-dependent timing or memory access.",
+        "Require tests and, where the project uses them, deterministic signature vectors.",
+        "API changes need a compatibility note."
+      ],
+      "html_url": "https://github.com/bitcoin-core/secp256k1"
+    },
+    "rust-bitcoin": {
+      "slug": "rust-bitcoin",
+      "name": "rust-bitcoin",
+      "owner": "rust-bitcoin",
+      "repo": "rust-bitcoin",
+      "language": "Rust",
+      "difficulty": "intermediate",
+      "summary": "Setup guide for rust-bitcoin",
+      "tags": [
+        "library",
+        "consensus encoding",
+        "rust"
+      ],
+      "aliases": [
+        "rust-bitcoin",
+        "rust bitcoin"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/rust-bitcoin/rust-bitcoin"
+        },
+        {
+          "title": "CONTRIBUTING",
+          "url": "https://github.com/rust-bitcoin/rust-bitcoin/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "prerequisites": [
+        "A recent Rust toolchain from rustup. Check rust-toolchain.toml or the README for the MSRV."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/rust-bitcoin/rust-bitcoin.git && cd rust-bitcoin",
+        "cargo test",
+        "Read the workspace layout. The bitcoin crate under bitcoin/ is the core library."
+      ],
+      "test_steps": [
+        "cargo test",
+        "cargo test --all-features",
+        "cargo fmt --check",
+        "Run clippy the way CI does (see .github/workflows)."
+      ],
+      "contributing": [
+        "API stability matters. A public signature change is a breaking change and needs a changelog note and a version discussion.",
+        "Encoding and consensus parsing bugs need test vectors, not only a prose explanation.",
+        "good first issue is a reasonable on-ramp. Search existing pull requests before starting.",
+        "rustfmt is not optional. Do not reformat unrelated modules in the same commit."
+      ],
+      "code_map": [
+        {
+          "path": "bitcoin/src/blockdata/",
+          "why": "Transactions, blocks, and scripts."
+        },
+        {
+          "path": "bitcoin/src/consensus/",
+          "why": "Consensus encoding and decoding."
+        },
+        {
+          "path": "bitcoin/src/crypto/",
+          "why": "Keys and signatures at the library layer."
+        },
+        {
+          "path": "bitcoin/src/address/",
+          "why": "Address types, including segwit and taproot."
+        }
+      ],
+      "review_notes": [
+        "Check no_std and feature-flag builds if the change is not obviously std-only.",
+        "Consensus encoding changes need vectors and a note about Bitcoin Core compatibility.",
+        "Public API changes need a migration note."
+      ],
+      "html_url": "https://github.com/rust-bitcoin/rust-bitcoin"
+    },
+    "rust-miniscript": {
+      "slug": "rust-miniscript",
+      "name": "rust-miniscript",
+      "owner": "rust-bitcoin",
+      "repo": "rust-miniscript",
+      "language": "Rust",
+      "difficulty": "advanced",
+      "summary": "Setup guide for rust-miniscript",
+      "tags": [
+        "miniscript",
+        "script",
+        "library"
+      ],
+      "aliases": [
+        "miniscript",
+        "rust-miniscript"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/rust-bitcoin/rust-miniscript"
+        },
+        {
+          "title": "Miniscript site",
+          "url": "http://bitcoin.sipa.be/miniscript/"
+        }
+      ],
+      "prerequisites": [
+        "Rust via rustup, and a working mental model of Bitcoin Script and descriptors.",
+        "Read the Miniscript reference before changing satisfaction or malleability logic."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/rust-bitcoin/rust-miniscript.git && cd rust-miniscript",
+        "cargo test"
+      ],
+      "test_steps": [
+        "cargo test --all-features",
+        "cargo fmt --check",
+        "Compare behavior with the Miniscript reference and with Bitcoin Core's miniscript tests when you change semantics."
+      ],
+      "contributing": [
+        "This is a specialist library. Start with tests, error messages, and documentation of existing fragments.",
+        "Do not weaken malleability or sanity checks to make a policy compile.",
+        "Coordinate semantic changes with rust-bitcoin and with Bitcoin Core's miniscript if interoperability is affected."
+      ],
+      "code_map": [
+        {
+          "path": "src/",
+          "why": "Fragment types, compilation, and satisfaction."
+        },
+        {
+          "path": "tests/",
+          "why": "Policy examples and edge cases."
+        }
+      ],
+      "review_notes": [
+        "Ask whether every policy still has a sane, non-malleable satisfaction.",
+        "Resource limits (opcodes, script size) should fail closed.",
+        "Test vectors beat intuition for script compilers."
+      ],
+      "html_url": "https://github.com/rust-bitcoin/rust-miniscript"
+    },
+    "bdk": {
+      "slug": "bdk",
+      "name": "BDK",
+      "owner": "bitcoindevkit",
+      "repo": "bdk",
+      "language": "Rust",
+      "difficulty": "intermediate",
+      "summary": "Setup guide for BDK",
+      "tags": [
+        "wallet",
+        "descriptors",
+        "psbt",
+        "library"
+      ],
+      "aliases": [
+        "bdk",
+        "bitcoin dev kit",
+        "bitcoindevkit"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/bitcoindevkit/bdk"
+        },
+        {
+          "title": "Website",
+          "url": "https://bitcoindevkit.org"
+        },
+        {
+          "title": "CONTRIBUTING",
+          "url": "https://github.com/bitcoindevkit/bdk/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "prerequisites": [
+        "Rust via rustup at the version in rust-toolchain.toml.",
+        "Familiarity with descriptors and PSBT. The UTXO and transaction lessons are the prerequisite."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/bitcoindevkit/bdk.git && cd bdk",
+        "cargo test --workspace",
+        "The repo is a Cargo workspace. Wallet logic is under crates/ (bdk_wallet, bdk_chain, and friends). Confirm paths in the README because crates move."
+      ],
+      "test_steps": [
+        "cargo test --workspace",
+        "cargo fmt --check",
+        "Clippy as CI configures it."
+      ],
+      "contributing": [
+        "BDK is a library. Do not add application-specific policy that belongs in the host wallet.",
+        "Wallet bugs are funds bugs: change outputs, fee calculation, and reorg handling need tests.",
+        "Public API changes need a changelog entry and a note in the pull request.",
+        "good first issue is appropriate. Comment on the issue before you start so two people do not write the same patch."
+      ],
+      "code_map": [
+        {
+          "path": "crates/bdk_wallet",
+          "why": "Wallet API: addresses, balance, and transaction building."
+        },
+        {
+          "path": "crates/bdk_chain",
+          "why": "Local view of the chain and UTXOs."
+        },
+        {
+          "path": "crates/",
+          "why": "The workspace. Start with the crate your issue names."
+        }
+      ],
+      "review_notes": [
+        "Trace fee and change math with an example that has more than one input.",
+        "Ask what happens on a reorg and on a conflicting unconfirmed transaction.",
+        "PSBT roles (creator, updater, signer, finalizer) should stay distinct."
+      ],
+      "html_url": "https://github.com/bitcoindevkit/bdk"
+    },
+    "ldk": {
+      "slug": "ldk",
+      "name": "LDK",
+      "owner": "lightningdevkit",
+      "repo": "rust-lightning",
+      "language": "Rust",
+      "difficulty": "advanced",
+      "summary": "Setup guide for LDK",
+      "tags": [
+        "lightning",
+        "library",
+        "channels"
+      ],
+      "aliases": [
+        "ldk",
+        "rust-lightning",
+        "lightning dev kit"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/lightningdevkit/rust-lightning"
+        },
+        {
+          "title": "Website",
+          "url": "https://lightningdevkit.org"
+        },
+        {
+          "title": "BOLTs",
+          "url": "https://github.com/lightning/bolts"
+        }
+      ],
+      "prerequisites": [
+        "Rust via rustup.",
+        "The Lightning lessons: channels, HTLCs, and why LDK is a library rather than a daemon."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/lightningdevkit/rust-lightning.git && cd rust-lightning",
+        "cargo test",
+        "Read the crate split: lightning is the core, with extra crates for networking and persistence helpers."
+      ],
+      "test_steps": [
+        "cargo test",
+        "cargo fmt --check",
+        "Look at CI for feature combinations and fuzz tests."
+      ],
+      "contributing": [
+        "Do not reach out to the network or to bitcoind from the core library. Those are host responsibilities.",
+        "Protocol changes need a BOLT reference. If the BOLT is wrong, change the spec in public instead of forking the behavior silently.",
+        "Channel state-machine bugs can lose funds. Tests should cover the counterparty being malicious, not only the happy path.",
+        "API stability: downstream wallets pin LDK. Breaking changes need a migration note."
+      ],
+      "code_map": [
+        {
+          "path": "lightning/src/ln/",
+          "why": "Channel state machine, HTLCs, and peer messages."
+        },
+        {
+          "path": "lightning/src/routing/",
+          "why": "Pathfinding and scoring."
+        },
+        {
+          "path": "lightning/src/sign/",
+          "why": "Signer interface. Keys stay outside the core if the host wants that."
+        }
+      ],
+      "review_notes": [
+        "Name the BOLT section the change implements.",
+        "Ask what the peer can do if they send a weird but spec-legal message.",
+        "Timelock and fee math needs an explicit example.",
+        "Do not ACK channel-state changes you did not trace through the state machine."
+      ],
+      "html_url": "https://github.com/lightningdevkit/rust-lightning"
+    },
+    "lnd": {
+      "slug": "lnd",
+      "name": "LND",
+      "owner": "lightningnetwork",
+      "repo": "lnd",
+      "language": "Go",
+      "difficulty": "intermediate",
+      "summary": "Setup guide for LND",
+      "tags": [
+        "lightning",
+        "daemon",
+        "grpc"
+      ],
+      "aliases": [
+        "lnd",
+        "lightning network daemon"
+      ],
+      "issue_labels": [
+        "good first issue",
+        "beginner"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/lightningnetwork/lnd"
+        },
+        {
+          "title": "Docs",
+          "url": "https://docs.lightning.engineering"
+        },
+        {
+          "title": "Installation",
+          "url": "https://docs.lightning.engineering/lightning-network-tools/lnd/install"
+        }
+      ],
+      "prerequisites": [
+        "Go at the version in go.mod.",
+        "A Bitcoin backend for real use (bitcoind or Neutrino). Unit tests should not need mainnet."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/lightningnetwork/lnd.git && cd lnd",
+        "Read the docs installation page and the Makefile.",
+        "make install"
+      ],
+      "test_steps": [
+        "make check",
+        "go test ./... for a package you touched, then the project's itest target if the change is protocol-facing."
+      ],
+      "contributing": [
+        "Follow the pull request template. Fill in the testing section honestly.",
+        "RPC and protobuf changes are user-facing. Update release notes and the generated stubs the way the repo expects.",
+        "Do not weaken protocol checks to paper over an interoperability bug. Find which BOLT is in question."
+      ],
+      "code_map": [
+        {
+          "path": "lnrpc/",
+          "why": "gRPC API definitions."
+        },
+        {
+          "path": "channeldb/",
+          "why": "Channel persistence."
+        },
+        {
+          "path": "htlcswitch/",
+          "why": "Forwarding of HTLCs."
+        },
+        {
+          "path": "peer/",
+          "why": "Peer connection and message dispatch."
+        },
+        {
+          "path": "itest/",
+          "why": "Integration tests."
+        }
+      ],
+      "review_notes": [
+        "RPC changes need docs and a compatibility note.",
+        "Persistence migrations need an upgrade test.",
+        "Itests are expected for protocol behavior, not only unit tests with mocked peers."
+      ],
+      "html_url": "https://github.com/lightningnetwork/lnd"
+    },
+    "core-lightning": {
+      "slug": "core-lightning",
+      "name": "Core Lightning",
+      "owner": "ElementsProject",
+      "repo": "lightning",
+      "language": "C",
+      "difficulty": "intermediate",
+      "summary": "Setup guide for Core Lightning",
+      "tags": [
+        "lightning",
+        "daemon",
+        "plugins"
+      ],
+      "aliases": [
+        "core lightning",
+        "cln",
+        "c-lightning",
+        "elements lightning"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/ElementsProject/lightning"
+        },
+        {
+          "title": "Docs",
+          "url": "https://docs.corelightning.org"
+        }
+      ],
+      "prerequisites": [
+        "A C toolchain, autoconf tooling, and the libraries named in the README (SQLite, zlib, and Python for tests are typical)."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/ElementsProject/lightning.git && cd lightning",
+        "Read the README for dependencies. They differ by OS.",
+        "./configure",
+        "make -j$(nproc)"
+      ],
+      "test_steps": [
+        "make check",
+        "Add a changelog entry if the project requires one for user-visible changes. CLN is strict about this."
+      ],
+      "contributing": [
+        "Plugins are a supported way to extend the daemon. Prefer a plugin over a core change when the feature is optional.",
+        "Subdaemons (lightningd, channeld, openingd, and others) talk over internal fds. A change that crosses that boundary needs both sides.",
+        "Changelog fragments are part of the contribution, not an afterthought."
+      ],
+      "code_map": [
+        {
+          "path": "lightningd/",
+          "why": "The main daemon and JSON-RPC."
+        },
+        {
+          "path": "channeld/",
+          "why": "Per-channel protocol daemon."
+        },
+        {
+          "path": "openingd/",
+          "why": "Channel opening negotiation."
+        },
+        {
+          "path": "tests/",
+          "why": "Python test suite."
+        },
+        {
+          "path": "doc/",
+          "why": "User and developer docs."
+        }
+      ],
+      "review_notes": [
+        "Changelog present for user-visible changes.",
+        "Protocol changes cite a BOLT.",
+        "Resource leaks and error paths in C get extra attention."
+      ],
+      "html_url": "https://github.com/ElementsProject/lightning"
+    },
+    "btcpay": {
+      "slug": "btcpay",
+      "name": "BTCPay Server",
+      "owner": "btcpayserver",
+      "repo": "btcpayserver",
+      "language": "C#",
+      "difficulty": "beginner-friendly",
+      "summary": "Setup guide for BTCPay Server",
+      "tags": [
+        "payments",
+        "application",
+        "merchant"
+      ],
+      "aliases": [
+        "btcpay",
+        "btcpay server"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/btcpayserver/btcpayserver"
+        },
+        {
+          "title": "Docs",
+          "url": "https://docs.btcpayserver.org"
+        },
+        {
+          "title": "CONTRIBUTING",
+          "url": "https://github.com/btcpayserver/btcpayserver/blob/master/CONTRIBUTING.md"
+        }
+      ],
+      "prerequisites": [
+        "The .NET SDK version named in the repo (global.json or the README).",
+        "Docker is optional and is how many people run the full stack. You can build the server project without deploying the whole stack."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/btcpayserver/btcpayserver.git && cd btcpayserver",
+        "Read CONTRIBUTING.md for the current SDK and test instructions.",
+        "dotnet build"
+      ],
+      "test_steps": [
+        "dotnet test",
+        "For UI or checkout bugs, describe the click-path in the pull request. Add an automated test when the project already has one in that area."
+      ],
+      "contributing": [
+        "Start with a good first issue or a docs fix. Payment flows touch money, so reproduce against testnet or regtest, never with a stranger's mainnet invoice.",
+        "Keep pull requests focused. BTCPay is a large app and drive-by refactors are hard to review.",
+        "Configuration and wallet-setup changes need a migration story for existing merchants."
+      ],
+      "code_map": [
+        {
+          "path": "BTCPayServer/",
+          "why": "The application."
+        },
+        {
+          "path": "BTCPayServer.Tests/",
+          "why": "Tests."
+        },
+        {
+          "path": "BTCPayServer/Plugins/",
+          "why": "Built-in plugins. Optional features often belong here."
+        }
+      ],
+      "review_notes": [
+        "Payment-state transitions should be explicit: which invoice status changes, and when.",
+        "Do not log secrets, macaroons, or wallet seeds.",
+        "User-facing text and docs should match the new behavior."
+      ],
+      "html_url": "https://github.com/btcpayserver/btcpayserver"
+    },
+    "bolts": {
+      "slug": "bolts",
+      "name": "Lightning BOLTs",
+      "owner": "lightning",
+      "repo": "bolts",
+      "language": "Markdown",
+      "difficulty": "intermediate",
+      "summary": "Setup guide for Lightning BOLTs",
+      "tags": [
+        "lightning",
+        "specification"
+      ],
+      "aliases": [
+        "bolts",
+        "bolt",
+        "lightning spec",
+        "lightning specification"
+      ],
+      "issue_labels": [
+        "good first issue"
+      ],
+      "docs": [
+        {
+          "title": "Repository",
+          "url": "https://github.com/lightning/bolts"
+        },
+        {
+          "title": "BOLT 1",
+          "url": "https://github.com/lightning/bolts/blob/master/01-messaging.md"
+        },
+        {
+          "title": "BOLT 2",
+          "url": "https://github.com/lightning/bolts/blob/master/02-peer-protocol.md"
+        }
+      ],
+      "prerequisites": [
+        "No compiler. You need the ability to read a specification and to compare it with at least one implementation."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/lightning/bolts.git && cd bolts",
+        "Read README.md and the BOLT index. There is no binary to build.",
+        "When you propose a change, read the same section in LDK, LND, or Core Lightning so you know what implementations already do."
+      ],
+      "test_steps": [
+        "Spec changes are tested by implementations. Name which implementation you checked, or say that you did not.",
+        "Test vectors in the BOLT should be updated in the same pull request when the message format changes."
+      ],
+      "contributing": [
+        "This is a specification. A merged BOLT does not upgrade the network. Implementations have to ship it.",
+        "Discuss protocol changes on the lightning-dev mailing list. GitHub is where the text is edited.",
+        "Typo fixes and clarifications are welcome. Behavior changes need cross-implementation attention.",
+        "Do not specify an attack. Specify the interoperable behavior and the test vectors."
+      ],
+      "code_map": [
+        {
+          "path": "01-messaging.md",
+          "why": "Message framing."
+        },
+        {
+          "path": "02-peer-protocol.md",
+          "why": "Channel open, update, and close."
+        },
+        {
+          "path": "03-transactions.md",
+          "why": "On-chain transaction formats for channels."
+        },
+        {
+          "path": "04-onion-routing.md",
+          "why": "Onion packets."
+        },
+        {
+          "path": "11-invoice-protocol.md",
+          "why": "BOLT 11 invoices."
+        }
+      ],
+      "review_notes": [
+        "Is this a clarification or a behavior change? Say which.",
+        "Test vectors updated if bytes changed.",
+        "At least note how LDK, LND, and Core Lightning behave today.",
+        "Ambiguous MUST/SHOULD language is a defect. Quote the new sentence in the review."
+      ],
+      "html_url": "https://github.com/lightning/bolts"
+    }
+  },
+  "ide_projects": [
+    {
+      "slug": "bdk",
+      "name": "BDK",
+      "owner": "bitcoindevkit",
+      "repo": "bdk",
+      "language": "Rust",
+      "summary": "Bitcoin Dev Kit, a wallet library: descriptors, chain data, coin selection, and PSBT.",
+      "clone_note": "",
+      "contributing": [
+        "BDK is a library. Do not add application-specific policy that belongs in the host wallet.",
+        "Wallet bugs are funds bugs: change outputs, fee calculation, and reorg handling need tests.",
+        "Public API changes need a changelog entry and a note in the pull request.",
+        "good first issue is appropriate. Comment on the issue before you start so two people do not write the same patch."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/bitcoindevkit/bdk.git && cd bdk",
+        "cargo test --workspace",
+        "The repo is a Cargo workspace. Wallet logic is under crates/ (bdk_wallet, bdk_chain, and friends). Confirm paths in the README because crates move."
+      ],
+      "test_steps": [
+        "cargo test --workspace",
+        "cargo fmt --check",
+        "Clippy as CI configures it."
+      ],
+      "checklist": [
+        "Can you explain the change without reading the diff line by line?",
+        "Is the pull request one logical change, without drive-by refactors?",
+        "Does the description say why, what changed, and how it was tested?",
+        "Are there tests that fail before the fix and pass after it?",
+        "Does any behavior change at the consensus, policy, or wire layer? If yes, slow down and name the layer.",
+        "Are error paths explicit, or do they swallow a failed signature, a failed read, or a failed payment?",
+        "Are amounts, weights, and sizes converted in one direction only, with tests at the boundaries?",
+        "Is the commit message accurate, and does it avoid hiding a behavior change inside a cleanup?",
+        "Would a reorg, a malicious peer, or a replaced unconfirmed transaction embarrass this patch?",
+        "Did you review this commit yourself? Do not ACK work you did not read.",
+        "Walk a multi-input transaction and check the change output and the fee.",
+        "Reorgs and conflicting unconfirmed transactions need a stated behavior.",
+        "Keep PSBT roles from collapsing into one untestable function."
+      ],
+      "issue_hint": "Good first issues use the label good first issue on https://github.com/bitcoindevkit/bdk/labels/good%20first%20issue. Comment on the issue before you start.",
+      "learn_links": [
+        {
+          "href": "/projects/bdk",
+          "label": "BDK project guide"
+        },
+        {
+          "href": "/learn/contribution-craft",
+          "label": "Contribution craft"
+        }
+      ],
+      "file_chars": 12000,
+      "recommended_model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "slug": "rust-bitcoin",
+      "name": "rust-bitcoin",
+      "owner": "rust-bitcoin",
+      "repo": "rust-bitcoin",
+      "language": "Rust",
+      "summary": "Rust primitives for Bitcoin: transactions, blocks, addresses, and consensus encoding.",
+      "clone_note": "",
+      "contributing": [
+        "API stability matters. A public signature change is a breaking change and needs a changelog note and a version discussion.",
+        "Encoding and consensus parsing bugs need test vectors, not only a prose explanation.",
+        "good first issue is a reasonable on-ramp. Search existing pull requests before starting.",
+        "rustfmt is not optional. Do not reformat unrelated modules in the same commit."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/rust-bitcoin/rust-bitcoin.git && cd rust-bitcoin",
+        "cargo test",
+        "Read the workspace layout. The bitcoin crate under bitcoin/ is the core library."
+      ],
+      "test_steps": [
+        "cargo test",
+        "cargo test --all-features",
+        "cargo fmt --check",
+        "Run clippy the way CI does (see .github/workflows)."
+      ],
+      "checklist": [
+        "Can you explain the change without reading the diff line by line?",
+        "Is the pull request one logical change, without drive-by refactors?",
+        "Does the description say why, what changed, and how it was tested?",
+        "Are there tests that fail before the fix and pass after it?",
+        "Does any behavior change at the consensus, policy, or wire layer? If yes, slow down and name the layer.",
+        "Are error paths explicit, or do they swallow a failed signature, a failed read, or a failed payment?",
+        "Are amounts, weights, and sizes converted in one direction only, with tests at the boundaries?",
+        "Is the commit message accurate, and does it avoid hiding a behavior change inside a cleanup?",
+        "Would a reorg, a malicious peer, or a replaced unconfirmed transaction embarrass this patch?",
+        "Did you review this commit yourself? Do not ACK work you did not read.",
+        "Run tests with the features CI enables, not only the default set.",
+        "Consensus encoding must stay compatible with Bitcoin Core.",
+        "Public API changes need a migration note."
+      ],
+      "issue_hint": "Good first issues use the label good first issue on https://github.com/rust-bitcoin/rust-bitcoin/labels/good%20first%20issue.",
+      "learn_links": [
+        {
+          "href": "/projects/rust-bitcoin",
+          "label": "rust-bitcoin project guide"
+        },
+        {
+          "href": "/learn/bitcoin-fundamentals",
+          "label": "Bitcoin fundamentals"
+        },
+        {
+          "href": "/learn/contribution-craft",
+          "label": "Contribution craft"
+        }
+      ],
+      "file_chars": 12000,
+      "recommended_model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "slug": "bitcoin-core",
+      "name": "Bitcoin Core",
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "language": "C++",
+      "summary": "The full-node implementation that validates the Bitcoin chain, relays transactions, and ships a wallet and RPC server.",
+      "clone_note": "Bitcoin Core is large. This clone is shallow and sparse: source, docs, functional tests, and CI files, without git history or the depends/ tree. The download can take several minutes and use a few hundred megabytes.",
+      "contributing": [
+        "Read CONTRIBUTING.md and doc/developer-notes.md before opening a pull request.",
+        "Review is the scarce resource. PR Review Club and reviewing an existing pull request are the best on-ramp. The good first issue label was removed from bitcoin/bitcoin; do not wait for it. Do not start with consensus changes.",
+        "Read doc/AI_POLICY.md. You must understand and explain your own change. Do not paste AI replies to reviewers.",
+        "Prefer a rebase workflow. No merge commits. Prefix commit subjects with the subsystem (wallet:, rpc:, net:, test:, doc:).",
+        "Discuss non-trivial ideas on the issue, in #bitcoin-core-dev on Libera.Chat, or on the bitcoin-dev mailing list before writing a large patch.",
+        "ACK means you reviewed that commit. Concept ACK is not a code review."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/bitcoin/bitcoin.git && cd bitcoin",
+        "Read doc/build-unix.md and install the dependency packages for your OS. The list changes; do not skip this file.",
+        "cmake -B build",
+        "cmake --build build -j$(nproc)",
+        "The binaries land under build/bin (bitcoind, bitcoin-cli, bitcoin-qt if you built the GUI)."
+      ],
+      "test_steps": [
+        "ctest --test-dir build --output-on-failure",
+        "Run one functional test while you are learning, for example: build/test/functional/test_runner.py wallet_basic.py",
+        "Match the CI scripts under .github/ and ci/ when a reviewer says to run what CI runs."
+      ],
+      "checklist": [
+        "Can you explain the change without reading the diff line by line?",
+        "Is the pull request one logical change, without drive-by refactors?",
+        "Does the description say why, what changed, and how it was tested?",
+        "Are there tests that fail before the fix and pass after it?",
+        "Does any behavior change at the consensus, policy, or wire layer? If yes, slow down and name the layer.",
+        "Are error paths explicit, or do they swallow a failed signature, a failed read, or a failed payment?",
+        "Are amounts, weights, and sizes converted in one direction only, with tests at the boundaries?",
+        "Is the commit message accurate, and does it avoid hiding a behavior change inside a cleanup?",
+        "Would a reorg, a malicious peer, or a replaced unconfirmed transaction embarrass this patch?",
+        "Did you review this commit yourself? Do not ACK work you did not read.",
+        "Use Concept ACK, Approach ACK, ACK, utACK, NACK, and nit precisely.",
+        "Name the commit you reviewed and whether you ran unit or functional tests.",
+        "Consensus logic is spread beyond src/consensus/. Check validation and script too.",
+        "Node behavior wants a functional test under test/functional.",
+        "History should rebase cleanly. Merge commits are not the project style."
+      ],
+      "issue_hint": "Bitcoin Core removed the good first issue label. Read https://github.com/bitcoin/bitcoin/blob/master/CONTRIBUTING.md. Reviewing an existing pull request is the better first contribution. Do not start with consensus changes.",
+      "learn_links": [
+        {
+          "href": "/projects/bitcoin-core",
+          "label": "Bitcoin Core project guide"
+        },
+        {
+          "href": "/learn/bitcoin-fundamentals",
+          "label": "Bitcoin fundamentals"
+        },
+        {
+          "href": "/learn/contribution-craft",
+          "label": "Contribution craft"
+        }
+      ],
+      "file_chars": 4000,
+      "recommended_model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "slug": "ldk",
+      "name": "LDK",
+      "owner": "lightningdevkit",
+      "repo": "rust-lightning",
+      "language": "Rust",
+      "summary": "Lightning Dev Kit, a Rust library that implements Lightning channel and payment logic for embedding in wallets.",
+      "clone_note": "LDK is a shallow clone. It is much smaller than Bitcoin Core. The first download still comes from GitHub and can take a minute.",
+      "contributing": [
+        "Do not reach out to the network or to bitcoind from the core library. Those are host responsibilities.",
+        "Protocol changes need a BOLT reference. If the BOLT is wrong, change the spec in public instead of forking the behavior silently.",
+        "Channel state-machine bugs can lose funds. Tests should cover the counterparty being malicious, not only the happy path.",
+        "API stability: downstream wallets pin LDK. Breaking changes need a migration note."
+      ],
+      "setup_steps": [
+        "git clone https://github.com/lightningdevkit/rust-lightning.git && cd rust-lightning",
+        "cargo test",
+        "Read the crate split: lightning is the core, with extra crates for networking and persistence helpers."
+      ],
+      "test_steps": [
+        "cargo test",
+        "cargo fmt --check",
+        "Look at CI for feature combinations and fuzz tests."
+      ],
+      "checklist": [
+        "Can you explain the change without reading the diff line by line?",
+        "Is the pull request one logical change, without drive-by refactors?",
+        "Does the description say why, what changed, and how it was tested?",
+        "Are there tests that fail before the fix and pass after it?",
+        "Does any behavior change at the consensus, policy, or wire layer? If yes, slow down and name the layer.",
+        "Are error paths explicit, or do they swallow a failed signature, a failed read, or a failed payment?",
+        "Are amounts, weights, and sizes converted in one direction only, with tests at the boundaries?",
+        "Is the commit message accurate, and does it avoid hiding a behavior change inside a cleanup?",
+        "Would a reorg, a malicious peer, or a replaced unconfirmed transaction embarrass this patch?",
+        "Did you review this commit yourself? Do not ACK work you did not read.",
+        "Cite the BOLT section.",
+        "The core crate should not grow a hidden dependency on bitcoind or a socket.",
+        "Trace the channel state machine, including a peer who misbehaves.",
+        "Show the timelock math with numbers."
+      ],
+      "issue_hint": "Look for the label good first issue on https://github.com/lightningdevkit/rust-lightning/labels/good%20first%20issue. Read the channel state machine before changing it.",
+      "learn_links": [
+        {
+          "href": "/projects/ldk",
+          "label": "LDK project guide"
+        },
+        {
+          "href": "/learn/lightning",
+          "label": "Lightning lessons"
+        },
+        {
+          "href": "/learn/contribution-craft",
+          "label": "Contribution craft"
+        }
+      ],
+      "file_chars": 6000,
+      "recommended_model": "qwen2.5-coder:1.5b"
+    }
+  ],
+  "recommended_model": "qwen2.5-coder:1.5b"
+}

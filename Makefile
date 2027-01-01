@@ -1,6 +1,6 @@
 # OSMA local tasks. Run `make help`.
 
-.PHONY: help setup install api-install web-install start dev api-dev web-dev test lint build check up down
+.PHONY: help setup install api-install web-install start dev api-dev web-dev web-demo test lint build check up down export-demo
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -33,6 +33,12 @@ api-dev: ## Run only the FastAPI mentor
 web-dev: ## Run only the Next.js app
 	cd apps/web && AGENT_API_URL=$${AGENT_API_URL:-http://127.0.0.1:8000} npm run dev -- --hostname 127.0.0.1 --port 3000
 
+web-demo: ## Run the hosted-demo UI with no API and no Ollama
+	cd apps/web && npm run dev:demo -- --hostname 127.0.0.1 --port 3000
+
+export-demo: ## Refresh the demo curriculum snapshot from the Python catalog
+	services/agent-api/.venv/bin/python scripts/export_demo_content.py
+
 test: ## Run API and web tests
 	cd services/agent-api && .venv/bin/pytest -q
 	cd apps/web && npm test
@@ -43,6 +49,7 @@ lint: ## Lint the API and the web app
 
 build: ## Production-build the web app
 	cd apps/web && npm run build
+	cd apps/web && npm run build:demo
 
 check: ## Lint, test, and production-build
 	$(MAKE) lint

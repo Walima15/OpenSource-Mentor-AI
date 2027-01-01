@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { api, LearningPath } from "@/lib/api";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function LearnPage() {
   const [paths, setPaths] = useState<LearningPath[] | null>(null);
@@ -15,13 +16,12 @@ export default function LearnPage() {
       .catch((err: unknown) => setError(err instanceof Error ? err.message : "Could not load the curriculum"));
   }, []);
 
+  const { t } = useLocale();
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="font-serif text-5xl tracking-tight">Curriculum</h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        Three paths: the protocol, Lightning, and the contribution craft Bitcoin projects expect. Lessons are short
-        enough to finish, and the quizzes do not show the answer until you commit.
-      </p>
+      <h1 className="font-serif text-5xl tracking-tight">{t("learnTitle")}</h1>
+      <p className="mt-3 max-w-2xl text-muted">{t("learnLead")}</p>
       {error ? <p className="mt-6 text-rust">{error}</p> : null}
       <div className="mt-8 space-y-6">
         {(paths || []).map((path) => (

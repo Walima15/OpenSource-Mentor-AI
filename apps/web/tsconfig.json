@@ -37,6 +37,8 @@
   ],
   "exclude": [
     "node_modules",
-    "src/lib/proxy.test.ts"
+    "src/lib/proxy.test.ts",
+    "src/demo/demo.test.ts",
+    "src/i18n/i18n.test.ts"
   ]
 }

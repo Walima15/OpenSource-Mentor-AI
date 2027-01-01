@@ -8,6 +8,7 @@ from app.content.contribute import LESSONS as CONTRIBUTE_LESSONS
 from app.content.fundamentals import LESSONS as FUNDAMENTAL_LESSONS
 from app.content.lightning import LESSONS as LIGHTNING_LESSONS
 from app.content.projects import PROJECTS as PROJECT_DICTS
+from app.content.start_here import LESSONS as START_HERE_LESSONS
 
 
 class Source(BaseModel):
@@ -100,6 +101,13 @@ class Project(BaseModel):
 
 PATHS: tuple[LearningPath, ...] = (
     LearningPath(
+        id="start-here",
+        title="Start here",
+        summary="Bitcoin basics, building Bitcoin Core, finding work, a first pull request, Lightning, and review.",
+        audience="Developers, including those in Africa starting from Zambia, who want a first path into Bitcoin and Lightning open source.",
+        order=0,
+    ),
+    LearningPath(
         id="bitcoin-fundamentals",
         title="Bitcoin fundamentals",
         summary="UTXOs, transactions, scripts, blocks, consensus, the peer-to-peer network, the mempool, and BIPs.",
@@ -125,6 +133,7 @@ PATHS: tuple[LearningPath, ...] = (
 
 def _load_lessons() -> dict[str, Lesson]:
     lessons = [Lesson.model_validate(item) for item in (
+        *START_HERE_LESSONS,
         *FUNDAMENTAL_LESSONS,
         *LIGHTNING_LESSONS,
         *CONTRIBUTE_LESSONS,

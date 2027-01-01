@@ -8,7 +8,7 @@ from app.tools.curriculum import explain_concept, grade_quiz, list_learning_path
 
 def test_catalog_is_consistent():
     path_ids = {path.id for path in PATHS}
-    assert path_ids == {"bitcoin-fundamentals", "lightning", "contribution-craft"}
+    assert path_ids == {"start-here", "bitcoin-fundamentals", "lightning", "contribution-craft"}
     for path in PATHS:
         lessons = lessons_for_path(path.id)
         assert lessons, path.id

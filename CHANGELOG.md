@@ -6,22 +6,39 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - Unreleased
+
+Next release after the published `v0.1.0` tag. These notes are in the tree so the owner can tag `v0.2.0` after approving the merge. This change does not create the tag or the GitHub Release.
+
 ### Added
 
-- Bitcoin Core and LDK can be cloned in the IDE next to BDK and rust-bitcoin. Bitcoin Core uses a shallow blobless sparse checkout of the source, docs, functional tests, and CI files. Guide mode can explain how to contribute to either repository without an API key, including build commands as text, review rules, and where good-first-issue labels live.
-- A local IDE at `/workspace` for BDK and rust-bitcoin. OSMA shallow-clones the repository outside its own source tree, with git hooks disabled. The page has a file tree, an editor, the project's contributing notes and review checklist, and the mentor beside the file.
-- Workspace tools that read and search the local clone. When a model is configured, it can propose a diff that is applied only if you accept it. Guide mode still explains the open file with no model.
-- Documented Ollama code model for that assistant: `qwen2.5-coder:1.5b`.
+- Start here path for a first contribution: Bitcoin basics, building Bitcoin Core, finding work, a first Bitcoin Core pull request, a first LND or LDK contribution, and reviewing pull requests. Lessons cite upstream docs and include exercises.
+- Hosted demo mode with no Ollama and no backend: guide mode, sample lessons, and a labelled read-only sample IDE. `netlify.toml` makes that demo deployable on Netlify's free tier. This change does not deploy it.
+- i18n scaffolding for English, Bemba, and Nyanja covering key UI and the Start here path. Bemba and Nyanja are marked in the UI and in the files as drafts pending native-speaker review.
+- [docs/OFFLINE.md](docs/OFFLINE.md): which steps need the network, what works offline afterwards, how to pre-download, and where the unencrypted conversation database lives.
+- Bitcoin Core and LDK can be cloned in the IDE next to BDK and rust-bitcoin. Bitcoin Core uses a shallow blobless sparse checkout of the source, docs, functional tests, and CI files.
+- A local IDE at `/workspace` for BDK and rust-bitcoin, later extended to Bitcoin Core and LDK. OSMA shallow-clones the repository outside its own source tree, with git hooks disabled.
 
-The IDE does not run a shell, tests, `git commit`, `git push`, or open a pull request.
+### Changed
 
-Nothing else is queued for the v0.1.0 candidate below. The `v0.1.0` git tag and the GitHub Release have not been created.
+- README rewritten for the Zambia and Africa contributor mission, local-first privacy, setup, screenshots, offline use, and an empty Adoption section.
+- Declared versions are `0.2.0` in `apps/web/package.json`, the matching lockfile entries, `services/agent-api/pyproject.toml`, and the FastAPI `version` field.
+- The Monaco editor loads from the local `monaco-editor` package instead of the default jsDelivr CDN.
+- Bitcoin Core's removed `good first issue` label is reflected in the project notes and the Start here path.
 
-## [0.1.0] - Unreleased
+### Removed
 
-First public release candidate of the local-first mentor. Prepared on 27 November 2026 from `main`. Do not treat this heading as a published release until the tag exists.
+- `docs/HRF_APPLICATION_DRAFT.md`. The public tree no longer carries that application draft.
 
-The product in this version starts at commit `58c7fc3` (31 October 2026), which replaced an earlier hosted prototype. That earlier stack is not part of v0.1.0. Details of what shipped are in [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
+### Security
+
+- The local SQLite conversation database remains unencrypted. Encryption is documented as roadmap work, not as a shipped control.
+
+## [0.1.0] - 2026-11-28
+
+Published release. Tag `v0.1.0` and the GitHub Release exist. Notes: [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
+
+First public release of the local-first mentor. The product in this version starts at commit `58c7fc3` (31 October 2026), which replaced an earlier hosted prototype.
 
 ### Added
 

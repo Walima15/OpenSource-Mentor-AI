@@ -3,6 +3,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 function SafeLink({ href, children }: { href?: string; children?: ReactNode }) {
+  if (href && href.startsWith("/") && !href.startsWith("//")) {
+    return <a href={href}>{children}</a>;
+  }
   if (!href || !/^https?:\/\//i.test(href)) {
     return <span>{children}</span>;
   }

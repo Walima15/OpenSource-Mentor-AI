@@ -15,7 +15,7 @@ import {
   WorkspaceInfo,
 } from "@/lib/api";
 
-const Editor = dynamic(() => import("@monaco-editor/react"), {
+const Editor = dynamic(() => import("@/components/LocalMonaco"), {
   ssr: false,
   loading: () => <p className="p-4 text-sm text-muted">Loading editor…</p>,
 });
@@ -261,11 +261,11 @@ export function WorkspaceIde({ workspaceId }: { workspaceId: string }) {
           <p className="truncate text-sm">{path || "Choose a file"}</p>
           <button
             type="button"
-            disabled={!dirty || busy}
+            disabled={!dirty || busy || workspaceId.startsWith("demo-")}
             onClick={() => void save()}
             className="rounded-full bg-ink px-3 py-1 text-xs text-paper disabled:opacity-40"
           >
-            Save
+            {workspaceId.startsWith("demo-") ? "Read-only" : "Save"}
           </button>
         </div>
         {pending.map((edit) => (
@@ -310,6 +310,7 @@ export function WorkspaceIde({ workspaceId }: { workspaceId: string }) {
                 wordWrap: "on",
                 scrollBeyondLastLine: false,
                 padding: { top: 12 },
+                readOnly: workspaceId.startsWith("demo-"),
               }}
             />
           ) : (

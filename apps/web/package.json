@@ -1,13 +1,15 @@
 {
   "name": "@osma/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:demo": "NEXT_PUBLIC_OSMA_DEMO=true OSMA_DEMO=1 next build",
+    "dev:demo": "NEXT_PUBLIC_OSMA_DEMO=true next dev",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test src/lib/proxy.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/proxy.test.ts src/demo/demo.test.ts src/i18n/i18n.test.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "4.7.0",
